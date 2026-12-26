@@ -1,0 +1,1881 @@
+{
+  "schema_version": 1,
+  "content_version": 2,
+  "art_style_id": "detailed_pixel_art",
+  "portrait_ids": [
+    "elina_warm",
+    "elina_tired",
+    "noah_guarded",
+    "noah_soft",
+    "barton_neutral",
+    "martha_warm",
+    "martha_calm",
+    "martha_concerned",
+    "toby_bright"
+  ],
+  "initial_truth_flags": {
+    "knows_time_loop": false,
+    "knows_curse_truth": false,
+    "knows_bloodline": false
+  },
+  "target_playtime_sec": 900,
+  "presentation_rules": {
+    "state_authority_id": "runtime_transactions",
+    "inline_line_priority": true,
+    "timelines_pause_on_menu_or_focus_loss": true,
+    "timed_stage_transitions_use_stage_clock": true,
+    "lock_gameplay_input_during_transition": true,
+    "suppress_optional_during_blocking_presentation": true,
+    "transitions_wait_for_current_scene_epoch": true,
+    "map_mount_ack_before_fade_in": true,
+    "cover_before_mount": true,
+    "transition_line_min_read_sec": 2.0,
+    "transition_lines_can_outlast_fade": true,
+    "destination_cues_wait_for_map_ready": true,
+    "transition_sound_cues_override_same_beat_cue_ids": true,
+    "forest_presentation_override_event_ids": [
+      "forest_entry_monologue",
+      "forest_first_death_fragments",
+      "noah_day_one_waking_cutaway"
+    ],
+    "forest_presentation_override_mode_id": "v2_replaces_legacy_tracks",
+    "inspect_mutation_scope_id": "presentation_only",
+    "bark_mutation_scope_id": "presentation_only",
+    "bark_max_chars": 10,
+    "bark_global_cooldown_sec": 2.5,
+    "max_simultaneous_barks": 1
+  },
+  "transitions": [
+    {
+      "transition_id": "boot_to_shop",
+      "trigger_id": "new_game",
+      "to_map_id": "hearth_shop",
+      "to_spawn_id": "erin_at_counter",
+      "fade": {
+        "fade_out_sec": 0,
+        "hold_sec": 0.35,
+        "fade_in_sec": 0.55,
+        "hold_until": "destination_map_ready"
+      },
+      "camera": "先黑屏。炉口从画面左下透亮，镜头退到柜台，艾琳拨开窗板。",
+      "sound_cues": [
+        {
+          "cue_id": "hearth_crackle",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "shutter_slide",
+          "at_sec": 0.35
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_tired",
+          "text": "天亮了……先把炉子拨旺吧。"
+        }
+      ]
+    },
+    {
+      "transition_id": "close_dusk_to_street",
+      "trigger_id": "close_shop_committed",
+      "loop_index": 1,
+      "from_map_id": "hearth_shop",
+      "to_map_id": "town_street",
+      "to_spawn_id": "noah_at_square",
+      "fade": {
+        "fade_out_sec": 0.45,
+        "hold_sec": 0.3,
+        "fade_in_sec": 0.4,
+        "hold_until": "destination_map_ready"
+      },
+      "camera": "落闩后先留半拍给艾琳，看见疲惫条底线上抬。画面压暗，店外同一扇门从诺亚身后进画。",
+      "sound_cues": [
+        {
+          "cue_id": "wood_latch",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "hearth_muffles",
+          "at_sec": 0.25
+        },
+        {
+          "cue_id": "boots_on_stone",
+          "at_sec": 0.75
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_tired",
+          "text": "门闩扣好了。炉里留点余炭，明早好生火。"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "天暗得真快。巴顿说在街口等我。"
+        }
+      ]
+    },
+    {
+      "transition_id": "street_to_forest",
+      "trigger_id": "exit_accepted",
+      "exit_id": "street_to_graywood",
+      "from_map_id": "town_street",
+      "to_map_id": "graywood",
+      "to_spawn_id": "noah_at_forest_gate",
+      "fade": {
+        "fade_out_sec": 0.25,
+        "hold_sec": 0.1,
+        "fade_in_sec": 0.4,
+        "hold_until": "destination_map_ready"
+      },
+      "camera": "木桩在前景合拢成暗边。亮起时沿脚尖抬到雾线，首入沿剑柄试挥，重入只看他收紧握柄。",
+      "sound_cues": [
+        {
+          "cue_id": "stone_to_leaf_steps",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "forest_wind",
+          "at_sec": 0.25
+        },
+        {
+          "cue_id": "short_blade_swish",
+          "at_sec": 0.6
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "脚底一陷进落叶，镇上的声响就全远了。"
+        }
+      ],
+      "only_sound_on_first_entry": [
+        "short_blade_swish"
+      ]
+    },
+    {
+      "transition_id": "forest_to_street",
+      "trigger_id": "exit_accepted",
+      "exit_id": "graywood_to_street",
+      "from_map_id": "graywood",
+      "to_map_id": "town_street",
+      "to_spawn_id": "noah_at_street_gate",
+      "fade": {
+        "fade_out_sec": 0.25,
+        "hold_sec": 0.1,
+        "fade_in_sec": 0.35,
+        "hold_until": "destination_map_ready"
+      },
+      "camera": "树干擦过镜头。石板路从雾里显出来，路口的灯重新落在肩上。",
+      "sound_cues": [
+        {
+          "cue_id": "forest_wind_recedes",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "leaf_to_stone_steps",
+          "at_sec": 0.35
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "重新踩实石板路，风才没那么贴着耳朵刮。"
+        }
+      ]
+    },
+    {
+      "transition_id": "patrol_to_elite",
+      "trigger_id": "stage_entered",
+      "stage_id": "noah_elite",
+      "from_map_id": "graywood",
+      "to_map_id": "graywood",
+      "fade": {
+        "fade_out_sec": 0.25,
+        "hold_sec": 0,
+        "fade_in_sec": 0.15,
+        "hold_until": "none"
+      },
+      "camera": "两侧暗角合拢又松开，巨兽的影子留在路中央。第 1.20 秒打中。",
+      "sound_cues": [
+        {
+          "cue_id": "forest_ambience_dips",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "beast_heavy_step",
+          "at_sec": 0.3
+        },
+        {
+          "cue_id": "beast_impact",
+          "at_sec": 1.2
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "……不对。连树叶摩擦的声音都停了。"
+        }
+      ],
+      "fade_style_id": "vignette",
+      "total_stage_sec": 1.2
+    },
+    {
+      "transition_id": "forest_to_day_one",
+      "trigger_id": "stage_entered",
+      "stage_id": "noah_awakening",
+      "from_map_id": "graywood",
+      "to_map_id": "hearth_shop",
+      "to_spawn_id": "erin_at_counter",
+      "fade": {
+        "fade_out_sec": 0.3,
+        "hold_sec": 0.5,
+        "fade_in_sec": 0.35,
+        "hold_until": "destination_map_ready"
+      },
+      "camera": "按四拍轨放暗、黑、暖光、白闪，落叶逆行。最后一帧白色保持到铺内地图确认，淡入时先见诺亚的手。",
+      "sound_cues": [
+        {
+          "cue_id": "forest_sound_cuts",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "morning_hammer_rhythm",
+          "at_sec": 0.3
+        },
+        {
+          "cue_id": "reverse_leaf_rustle",
+          "at_sec": 1.1
+        },
+        {
+          "cue_id": "dawn_room_tone",
+          "at_sec": 1.5
+        }
+      ],
+      "lines": [],
+      "fade_style_id": "black_then_white",
+      "outgoing_track_sec": 1.5,
+      "bridge_text_source": "first_death_fragments"
+    },
+    {
+      "transition_id": "waking_to_forge",
+      "trigger_id": "cutaway_finished",
+      "stage_id": "erin_forge",
+      "from_map_id": "hearth_shop",
+      "to_map_id": "hearth_shop",
+      "fade": {
+        "fade_out_sec": 0,
+        "hold_sec": 0,
+        "fade_in_sec": 0.35,
+        "hold_until": "none"
+      },
+      "camera": "残页的浅色叠化成柜台上同色的包剑布。镜头抬到艾琳，巴顿刚好开口。",
+      "sound_cues": [
+        {
+          "cue_id": "paper_rustle",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "cloth_on_counter",
+          "at_sec": 0.18
+        },
+        {
+          "cue_id": "door_chime",
+          "at_sec": 0.35
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "……这页纸，我昨晚明明收进了内袋。"
+        }
+      ],
+      "fade_style_id": "crossfade"
+    },
+    {
+      "transition_id": "close_rain_to_street",
+      "trigger_id": "close_shop_committed",
+      "loop_index": 2,
+      "from_map_id": "hearth_shop",
+      "to_map_id": "town_street",
+      "to_spawn_id": "noah_at_square",
+      "fade": {
+        "fade_out_sec": 0.45,
+        "hold_sec": 0.3,
+        "fade_in_sec": 0.4,
+        "hold_until": "destination_map_ready"
+      },
+      "camera": "还在同一个门闩上停半拍。屋内先听见第一滴雨，亮起来时雨已经落满街面。",
+      "sound_cues": [
+        {
+          "cue_id": "wood_latch",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "rain_on_shutter",
+          "at_sec": 0.25
+        },
+        {
+          "cue_id": "rain_street",
+          "at_sec": 0.75
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_tired",
+          "text": "起雨了……第一滴刚好敲在窗板上。"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "石板全湿透了。街口那人……还站在老地方。"
+        }
+      ]
+    },
+    {
+      "transition_id": "rain_door_to_pixel_cg",
+      "trigger_id": "talk_toby_committed",
+      "from_map_id": "town_street",
+      "to_map_id": "hearth_shop",
+      "to_spawn_id": "noah_at_shop_door",
+      "cg_id": "pixel_cg_01",
+      "fade": {
+        "fade_out_sec": 0.25,
+        "hold_sec": 0.15,
+        "fade_in_sec": 0.55,
+        "hold_until": "destination_map_ready"
+      },
+      "camera": "门板挡住冷雨，黑场由门缝的暖色扫开，淡入精细像素插画。画面落在干巾和湿靴上。",
+      "sound_cues": [
+        {
+          "cue_id": "door_chime",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "rain_muffles",
+          "at_sec": 0.12
+        },
+        {
+          "cue_id": "hearth_crackle",
+          "at_sec": 0.4
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "木门在身后合上的那一刻，外头的雨声突然变得很远。"
+        }
+      ],
+      "show_cg_after_map_ready": true
+    },
+    {
+      "transition_id": "pixel_cg_to_shop",
+      "trigger_id": "finish_meeting_committed",
+      "from_map_id": "hearth_shop",
+      "to_map_id": "hearth_shop",
+      "from_cg_id": "pixel_cg_01",
+      "fade": {
+        "fade_out_sec": 0,
+        "hold_sec": 0,
+        "fade_in_sec": 0.35,
+        "hold_until": "none"
+      },
+      "camera": "用插画炉光叠化回同位置的像素场景。玛莎把杯子搁到靠边的一处空位。",
+      "sound_cues": [
+        {
+          "cue_id": "cup_on_wood",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "hearth_crackle",
+          "at_sec": 0.2
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_soft",
+          "text": "……我先去炉边待一会儿，把手烤干。"
+        }
+      ],
+      "fade_style_id": "crossfade"
+    },
+    {
+      "transition_id": "hearth_to_end",
+      "trigger_id": "stage_entered",
+      "stage_id": "mvp_complete",
+      "from_map_id": "hearth_shop",
+      "to_map_id": "hearth_shop",
+      "fade": {
+        "fade_out_sec": 0,
+        "hold_sec": 0.85,
+        "fade_in_sec": 0.65,
+        "hold_until": "none"
+      },
+      "camera": "炉前双手缓缓摊开。镜头从长凳拉远，留黑场中的最后一点炉光，再显结束卡。",
+      "sound_cues": [
+        {
+          "cue_id": "hearth_crackle_tail",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "rain_on_glass_fades",
+          "at_sec": 0.85
+        }
+      ],
+      "lines": [],
+      "fade_style_id": "fade_to_end_card",
+      "bridge_text_source": "completion_lines",
+      "start_after_completion_lines": true
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "loop_1_shop_open",
+      "loop_index": 1,
+      "day_index": 1,
+      "stage_id": "erin_forge",
+      "map_id": "hearth_shop",
+      "protagonist_id": "erin",
+      "time_of_day": "morning",
+      "spawn_id": "erin_at_counter",
+      "dialogue_refs": [
+        {
+          "npc_id": "barton",
+          "dialogue_id": "barton_shop_order"
+        },
+        {
+          "npc_id": "erin",
+          "dialogue_id": "erin_shop_open"
+        }
+      ],
+      "visual_cue_ids": [
+        "erin_rubs_left_wrist",
+        "erin_scorched_blue_check_cloth"
+      ],
+      "audio_cue_ids": [
+        "morning_hammer_rhythm",
+        "erin_off_key_hum"
+      ],
+      "action_ids": [
+        "start_forge",
+        "forge_strike"
+      ],
+      "next_stage_id": "erin_sell",
+      "title": "清晨开铺",
+      "planning_budget_sec": 130,
+      "trigger_id": "map_ready_once",
+      "trigger": "首次店铺地图确认后。接单台词结束，走到锻台互动。",
+      "camera": "镜头从炉口退向柜台。巴顿把手套往柜台一搁，先说订单。随后跟艾琳去锻台，锤把从镜头边缘过去，她紧张时搓一下左手腕。",
+      "sound_cues": [
+        {
+          "cue_id": "gloves_on_wood",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "morning_hammer_rhythm",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "erin_off_key_hum",
+          "at_sec": 0
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "早啊艾琳！还是老规矩，顺手的铁剑，剑柄别忘了留你的锻印。"
+        },
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "早，巴顿大叔。握柄照你习惯磨圆些，我再多绕一匝吸汗的旧布。"
+        },
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_tired",
+          "text": "……呼，左手腕又有点发紧。没事，炉火正旺，先把这把剑打好。"
+        }
+      ],
+      "state": "接单和开工可操作。三次打铁判定完成后产出 `hearth_sword`，进入 `erin_sell`。",
+      "transition_ids": [
+        "boot_to_shop"
+      ],
+      "line_source_id": "inline"
+    },
+    {
+      "beat_id": "loop_1_shop_sale",
+      "loop_index": 1,
+      "day_index": 1,
+      "stage_id": "erin_sell",
+      "map_id": "hearth_shop",
+      "item_id": "hearth_sword",
+      "action_ids": [
+        "sell_sword"
+      ],
+      "expected_world_event_tags": [
+        "sword_sold_to_barton"
+      ],
+      "next_stage_id": "erin_close",
+      "title": "交剑收款",
+      "planning_budget_sec": 45,
+      "trigger_id": "counter_interact",
+      "trigger": "锻造完成后，在柜台向巴顿交剑。",
+      "camera": "镜头压到柜台高度。艾琳把剑放平，用布压好握柄，巴顿试着掂一下，铜钱随后落在同一处桌面。",
+      "sound_cues": [
+        {
+          "cue_id": "sword_on_counter",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "coins_on_wood",
+          "at_sec": 0
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "刚淬完火，柄也磨顺了。大叔你上手掂掂看。"
+        },
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "哈哈，这重心稳当！钱放柜台老地方了，别又顾着干活忘吃早饭。"
+        },
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "知道啦，路上小心。"
+        }
+      ],
+      "state": "台词确认后 `sell_sword`。按品质收款，剑由 `shop` 转给 `barton`，记录 `sword_sold_to_barton`，进入 `erin_close`。",
+      "transition_ids": []
+    },
+    {
+      "beat_id": "loop_1_shop_close",
+      "loop_index": 1,
+      "day_index": 1,
+      "stage_id": "erin_close",
+      "map_id": "hearth_shop",
+      "action_ids": [
+        "close_shop"
+      ],
+      "advance_after_sec": 0.75,
+      "next_day_index": 2,
+      "next_stage_id": "noah_barton",
+      "next_map_id": "town_street",
+      "next_spawn_id": "noah_at_square",
+      "title": "傍晚落闩",
+      "planning_budget_sec": 30,
+      "trigger_id": "door_latch_interact",
+      "trigger": "收款后到门闩互动。",
+      "camera": "艾琳看一眼多留的面包，把门拉严。手离开门闩时在暖色疲惫条底线上停一拍。镜头接到诺亚街口的脚步。",
+      "sound_cues": [
+        {
+          "cue_id": "wood_latch",
+          "at_sec": 0
+        }
+      ],
+      "lines": [],
+      "state": "`close_shop` 先提交 `Day 2` 与疲惫条底线。有效时间满 0.75 秒自动切到 `noah_barton`，加载街道。",
+      "transition_ids": [
+        "close_dusk_to_street"
+      ]
+    },
+    {
+      "beat_id": "loop_1_barton_loan",
+      "loop_index": 1,
+      "day_index": 2,
+      "stage_id": "noah_barton",
+      "map_id": "town_street",
+      "protagonist_id": "noah",
+      "time_of_day": "dusk",
+      "weather_id": "clear",
+      "item_id": "hearth_sword",
+      "dialogue_refs": [
+        {
+          "npc_id": "barton",
+          "dialogue_id": "barton_loan"
+        }
+      ],
+      "visual_cue_ids": [
+        "shop_shutters_closed",
+        "sword_grip_wrapped"
+      ],
+      "action_ids": [
+        "talk_barton"
+      ],
+      "expected_world_event_tags": [
+        "sword_loaned_to_noah"
+      ],
+      "expected_entry_ids": [
+        "note_barton_loan"
+      ],
+      "next_stage_id": "noah_patrol",
+      "title": "街口借剑",
+      "planning_budget_sec": 80,
+      "trigger_id": "barton_interact",
+      "trigger": "诺亚在街上走近巴顿，按互动。",
+      "camera": "巴顿从长凳上取下裹柄铁剑。借剑前诺亚瞥见店铺已经关门，接过剑后视线转向森林路标。",
+      "sound_cues": [
+        {
+          "cue_id": "town_dusk_room_tone",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "cloth_grip_rustle",
+          "at_sec": 0
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "灰雾森林，顺着这条路往外走？"
+        },
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "没错，过了木桩就是雾区。看你腰间空着，这把刚打好的剑先拿去防身，回来再还。"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "……我没什么值钱东西能押给你。"
+        },
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "废什么话！天黑前活着走出来，就是最好的押金。"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "……谢了。趁天还没黑透，我去看看。"
+        }
+      ],
+      "state": "确认后 `talk_barton` 免费借剑，剑从 `barton` 转给 `noah`。记录 `sword_loaned_to_noah` 和 `note_barton_loan`，进入 `noah_patrol`。",
+      "transition_ids": [],
+      "line_source_id": "inline"
+    },
+    {
+      "beat_id": "loop_1_graywood_patrol",
+      "loop_index": 1,
+      "day_index": 2,
+      "stage_id": "noah_patrol",
+      "map_ids": [
+        "town_street",
+        "graywood"
+      ],
+      "action_ids": [
+        "use_exit",
+        "hit_basic",
+        "take_basic_hit",
+        "harvest",
+        "enter_elite"
+      ],
+      "exit_ids": [
+        "street_to_graywood",
+        "graywood_to_street"
+      ],
+      "required_elite_entry": {
+        "basic_enemy_hp": 0,
+        "harvested_ids": [
+          "forest_ore",
+          "forest_herb"
+        ]
+      },
+      "next_stage_id": "noah_elite",
+      "title": "过木桩进林",
+      "planning_budget_sec": 195,
+      "trigger_id": "patrol_inputs",
+      "trigger": "沿街走到森林路口，经 `street_to_graywood` 进入。也可经原路回街。",
+      "camera": "首次从低镜头拍诺亚调握、试挥。随后交还操作权。小怪出现和矿草采集可自由排序，末段视线沿霰雾落到深处斜着的路标。",
+      "sound_cues": [
+        {
+          "cue_id": "short_blade_swish",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "ore_chip",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "herb_pull",
+          "at_sec": 0
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "这把无名铁剑刚一抬手，指腹就自己扣进了凹槽里……"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "奇怪。连挥出去的配重，都顺手得像用过很多年。"
+        }
+      ],
+      "state": "`hit_basic`、`take_basic_hit` 和 `harvest` 正常结算。小怪生命为 0 且收齐 `forest_ore` 和 `forest_herb` 后，互动深处入口提交 `enter_elite`。",
+      "transition_ids": [
+        "street_to_forest",
+        "forest_to_street"
+      ],
+      "line_source_id": "first_forest_entry_only",
+      "entry_sequence": {
+        "event_id": "forest_entry_monologue",
+        "map_id": "graywood",
+        "trigger_id": "after_incoming_fade",
+        "once_per_loop": true,
+        "requires_confirmation": false,
+        "show_portrait": true,
+        "duration_sec": 4.5
+      }
+    },
+    {
+      "beat_id": "loop_1_elite_strike",
+      "loop_index": 1,
+      "day_index": 2,
+      "stage_id": "noah_elite",
+      "map_id": "graywood",
+      "advance_after_sec": 1.2,
+      "expected_world_event_tags": [
+        "first_death"
+      ],
+      "next_stage_id": "noah_awakening",
+      "title": "林深处停声",
+      "planning_budget_sec": 30,
+      "trigger_id": "stage_entered",
+      "trigger": "接近并操作深处入口。此分钟档包含玩家走到入口的时间。",
+      "camera": "暗角压近，树枝停摆。巨兽影子盖住整条路，镜头贴近诺亚绷住的手。第 1.20 秒冲击落下。",
+      "sound_cues": [
+        {
+          "cue_id": "forest_ambience_dips",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "beast_heavy_step",
+          "at_sec": 0.3
+        },
+        {
+          "cue_id": "beast_impact",
+          "at_sec": 1.2
+        }
+      ],
+      "lines": [],
+      "state": "`noah_elite` 锁定移动、战斗和离场。1.20 秒结算致死，诺亚生命为 0，死亡次数加一，疲惫加 30 并封顶。记录 `first_death`，转入 `noah_awakening`。",
+      "transition_ids": [
+        "patrol_to_elite"
+      ],
+      "presentation_clock_id": "story_elapsed_sec"
+    },
+    {
+      "beat_id": "loop_1_automatic_rewind",
+      "loop_index": 1,
+      "day_index": 2,
+      "stage_id": "noah_awakening",
+      "map_id": "graywood",
+      "visual_cue_ids": [
+        "reverse_frame_motion"
+      ],
+      "audio_cue_ids": [
+        "reverse_ambience",
+        "morning_hammer_rhythm"
+      ],
+      "show_game_over": false,
+      "requires_confirmation": false,
+      "advance_after_sec": 1.5,
+      "automatic_method_id": "complete_rewind",
+      "preserved_entry_ids": [
+        "note_barton_loan"
+      ],
+      "expected_entry_ids": [
+        "clue_first_rewind"
+      ],
+      "expected_truth_flag_changes": {
+        "knows_time_loop": true
+      },
+      "next_loop_index": 2,
+      "next_day_index": 1,
+      "next_stage_id": "erin_forge",
+      "next_map_id": "hearth_shop",
+      "next_spawn_id": "erin_at_counter",
+      "title": "四拍倒流",
+      "planning_budget_sec": 15,
+      "trigger_id": "hp_zero",
+      "trigger": "首次生命归零并进入 `noah_awakening`。时间档预留给整段衔接与读屏。",
+      "camera": "第一拍黑，第二拍只闻清脆锤响，第三拍见模糊火色，第四拍白闪后落叶倒飞回枝。白帧接清晨。",
+      "sound_cues": [
+        {
+          "cue_id": "forest_sound_cuts",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "morning_hammer_rhythm",
+          "at_sec": 0.3
+        },
+        {
+          "cue_id": "reverse_leaf_rustle",
+          "at_sec": 1.1
+        }
+      ],
+      "lines": [],
+      "state": "四拍共 1.50 秒。`advance_gameplay` 到点自动调用 `complete_rewind`。提交 `knows_time_loop = true`，保留 `note_barton_loan`，加入 `clue_first_rewind`，进入第二次 `Day 1` 的 `erin_forge`。",
+      "transition_ids": [
+        "forest_to_day_one"
+      ],
+      "first_death_fragments": [
+        {
+          "start_sec": 0,
+          "end_sec": 0.3,
+          "visual_cue_id": "vision_fades_black",
+          "text": "视野沉入深黑。"
+        },
+        {
+          "start_sec": 0.3,
+          "end_sec": 0.8,
+          "visual_cue_id": "hold_black",
+          "audio_cue_id": "morning_hammer_rhythm",
+          "text": "叮当——叮当。"
+        },
+        {
+          "start_sec": 0.8,
+          "end_sec": 1.1,
+          "visual_cue_id": "blurred_hearth_glow",
+          "text": "暗处掠过一抹暖火。"
+        },
+        {
+          "start_sec": 1.1,
+          "end_sec": 1.5,
+          "visual_cue_id": "white_flash_then_reverse",
+          "audio_cue_id": "reverse_leaf_rustle",
+          "text": "白光骤亮，落叶倒飞。"
+        }
+      ],
+      "presentation_clock_id": "story_elapsed_sec"
+    },
+    {
+      "beat_id": "loop_2_shop_open",
+      "loop_index": 2,
+      "day_index": 1,
+      "stage_id": "erin_forge",
+      "map_id": "hearth_shop",
+      "protagonist_id": "erin",
+      "time_of_day": "morning",
+      "spawn_id": "erin_at_counter",
+      "required_truth_flags": {
+        "knows_time_loop": true,
+        "knows_curse_truth": false,
+        "knows_bloodline": false
+      },
+      "dialogue_refs": [
+        {
+          "npc_id": "barton",
+          "dialogue_id": "barton_shop_order"
+        },
+        {
+          "npc_id": "erin",
+          "dialogue_id": "erin_shop_open"
+        }
+      ],
+      "visual_cue_ids": [
+        "erin_rubs_left_wrist"
+      ],
+      "audio_cue_ids": [
+        "morning_hammer_rhythm",
+        "erin_off_key_hum"
+      ],
+      "action_ids": [
+        "start_forge",
+        "forge_strike"
+      ],
+      "next_stage_id": "erin_sell",
+      "title": "醒来的手与重复的早晨",
+      "planning_budget_sec": 100,
+      "trigger_id": "map_ready_once",
+      "trigger": "清晨店铺确认后，先播诺亚短切镜，再接艾琳开铺。",
+      "camera": "近看诺亚摊开两只手，从包里抽出半页纸。他捏住纸边。叠化到艾琳柜台同色的包剑布，再抬镜让巴顿说出原话。",
+      "sound_cues": [
+        {
+          "cue_id": "dawn_room_tone",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "paper_rustle",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "morning_hammer_rhythm",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "erin_off_key_hum",
+          "at_sec": 0
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "早啊艾琳！还是老规矩，顺手的铁剑，剑柄别忘了留你的锻印。"
+        },
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "早，巴顿大叔。握柄照你习惯磨圆些，我再多绕一匝吸汗的旧布。"
+        },
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_tired",
+          "text": "嗯？今天云压得这么低……怕是要变天了。"
+        }
+      ],
+      "state": "显示 `Day 1` 和 `周目 2`。切镜期间锁输入，由艾琳接回操作。`start_forge` 和 `forge_strike` 完成后转 `erin_sell`。",
+      "transition_ids": [
+        "waking_to_forge"
+      ],
+      "line_source_id": "inline",
+      "waking_cutaway": {
+        "event_id": "noah_day_one_waking_cutaway",
+        "duration_sec": 4.5,
+        "trigger_id": "after_incoming_fade",
+        "once_per_loop": true,
+        "requires_confirmation": false,
+        "controlled_protagonist_id": "erin",
+        "portrait_sequence_id": "noah_guarded",
+        "required_entry_ids": [
+          "note_barton_loan",
+          "clue_first_rewind"
+        ],
+        "visual_cue_ids": [
+          "noah_wakes_in_morning_light",
+          "noah_uninjured_hands",
+          "noah_torn_notebook_page"
+        ],
+        "lines": [
+          {
+            "speaker_id": "noah",
+            "portrait_id": "noah_guarded",
+            "text": "……手上一道伤口都没有。",
+            "start_sec": 0,
+            "end_sec": 1.8
+          },
+          {
+            "speaker_id": "noah",
+            "portrait_id": "noah_guarded",
+            "text": "可这半页笔记还在包里……刚才林子里的事，难道是梦？",
+            "start_sec": 1.8,
+            "end_sec": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "beat_id": "loop_2_shop_sale",
+      "loop_index": 2,
+      "day_index": 1,
+      "stage_id": "erin_sell",
+      "map_id": "hearth_shop",
+      "item_id": "hearth_sword",
+      "action_ids": [
+        "sell_sword"
+      ],
+      "expected_world_event_tags": [
+        "sword_sold_to_barton"
+      ],
+      "next_stage_id": "erin_close",
+      "title": "交付同一份委托",
+      "planning_budget_sec": 35,
+      "trigger_id": "counter_interact",
+      "trigger": "第二次锻造完成后，在柜台交剑。",
+      "camera": "复用上一次柜台构图。巴顿掂剑，手指碰到布结，仍把金币放在原位。窗外屋檐开始滴水。",
+      "sound_cues": [
+        {
+          "cue_id": "sword_on_counter",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "coins_on_wood",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "first_eave_drip",
+          "at_sec": 0
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "刚淬完火，柄也磨顺了。大叔你上手掂掂看。"
+        },
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "哈哈，这重心稳当！钱放柜台老地方了。"
+        },
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "屋檐滴水了，外头潮气重，缠柄的布先留着防滑。"
+        }
+      ],
+      "state": "台词确认后 `sell_sword`。重新结算金币和剑的归属，进入 `erin_close`。",
+      "transition_ids": []
+    },
+    {
+      "beat_id": "loop_2_shop_close",
+      "loop_index": 2,
+      "day_index": 1,
+      "stage_id": "erin_close",
+      "map_id": "hearth_shop",
+      "action_ids": [
+        "close_shop"
+      ],
+      "advance_after_sec": 0.75,
+      "next_day_index": 2,
+      "next_stage_id": "noah_barton",
+      "next_map_id": "town_street",
+      "next_spawn_id": "noah_at_square",
+      "title": "雨夜落闩",
+      "planning_budget_sec": 20,
+      "trigger_id": "door_latch_interact",
+      "trigger": "第二次交剑后操作门闩。",
+      "camera": "复用门闩特写，以第一滴落在窗板上的雨接到湿亮的石板。诺亚隔着雨帘认出街口站位。",
+      "sound_cues": [
+        {
+          "cue_id": "wood_latch",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "rain_on_shutter",
+          "at_sec": 0
+        }
+      ],
+      "lines": [],
+      "state": "`close_shop` 提交 `Day 2`、`night` 和 `rain`。先留 0.75 秒给艾琳 HUD，再自动进入街道的 `noah_barton`。",
+      "transition_ids": [
+        "close_rain_to_street"
+      ]
+    },
+    {
+      "beat_id": "loop_2_barton_mark",
+      "loop_index": 2,
+      "day_index": 2,
+      "stage_id": "noah_barton",
+      "map_id": "town_street",
+      "protagonist_id": "noah",
+      "time_of_day": "night",
+      "weather_id": "rain",
+      "item_id": "hearth_sword",
+      "forge_mark_id": "hearth_forge_mark",
+      "dialogue_refs": [
+        {
+          "npc_id": "barton",
+          "dialogue_id": "barton_loan_and_mark"
+        }
+      ],
+      "visual_cue_ids": [
+        "sword_grip_wrap_slips",
+        "noah_rubs_left_wrist"
+      ],
+      "action_ids": [
+        "talk_barton"
+      ],
+      "expected_world_event_tags": [
+        "sword_loaned_to_noah",
+        "barton_mark_identified"
+      ],
+      "expected_entry_ids": [
+        "clue_barton_mark"
+      ],
+      "next_stage_id": "noah_toby",
+      "title": "重听借剑话与认印",
+      "planning_budget_sec": 55,
+      "trigger_id": "barton_interact",
+      "trigger": "诺亚再次走到巴顿身边互动。",
+      "camera": "先按第一次借剑的机位。诺亚目光落到布结时雨水把布弄松，锻印露出，巴顿把剑柄转向街灯。",
+      "sound_cues": [
+        {
+          "cue_id": "wet_cloth_unwrap",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "rain_on_blade",
+          "at_sec": 0
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "灰雾森林，顺着这条路往外走？"
+        },
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "没错，过了木桩就是雾区。这把剑先拿去防身，回来再还。"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "……下一句，你是不是要说「天黑前活着走出来，就是最好的押金」？"
+        },
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "咦？你小子还会读心啊？——慢着，雨水把裹布泡松了，你先别收剑。"
+        },
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "瞧这剑柄底下的暖炉锻印，是我托人新打的。手艺这么稳的，全镇只有街那头的暖炉武器铺。"
+        }
+      ],
+      "state": "台词确认后 `talk_barton` 交割剑，写入 `barton_mark_identified` 和 `clue_barton_mark`，旧借剑笔记按 ID 保留一份。进入 `noah_toby`。",
+      "transition_ids": [],
+      "line_source_id": "inline"
+    },
+    {
+      "beat_id": "loop_2_toby_invite",
+      "loop_index": 2,
+      "day_index": 2,
+      "stage_id": "noah_toby",
+      "map_id": "town_street",
+      "dialogue_refs": [
+        {
+          "npc_id": "toby",
+          "dialogue_id": "toby_rain_invite"
+        }
+      ],
+      "visual_cue_ids": [
+        "noah_scorched_blue_check_cloth",
+        "toby_leads_noah_inside"
+      ],
+      "action_ids": [
+        "talk_toby"
+      ],
+      "next_stage_id": "noah_meeting",
+      "next_map_id": "hearth_shop",
+      "next_spawn_id": "noah_at_shop_door",
+      "title": "报童从雨里招手",
+      "planning_budget_sec": 35,
+      "trigger_id": "toby_interact",
+      "trigger": "认印后走近报摊的托比互动。",
+      "camera": "托比把报纸拢到怀里，先一步钻到屋檐下，回身推开铺门。镜头跟诺亚跨门槛。",
+      "sound_cues": [
+        {
+          "cue_id": "newspaper_fold",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "puddle_steps",
+          "at_sec": 0
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "toby",
+          "portrait_id": "toby_bright",
+          "text": "喂，大哥哥！你斗篷都在往下滴水了，别傻站在雨里呀！"
+        },
+        {
+          "speaker_id": "toby",
+          "portrait_id": "toby_bright",
+          "text": "暖炉武器铺的灯还亮着呢，里头有空位又暖和，快跟我进去躲躲雨！"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "……不用麻烦，我就在屋檐下等雨小点。"
+        },
+        {
+          "speaker_id": "toby",
+          "portrait_id": "toby_bright",
+          "text": "艾琳老板人最好了，绝不会嫌你弄湿地板的！走嘛走嘛！"
+        }
+      ],
+      "state": "确认后 `talk_toby`，记 `invited_noah_inside`，加载 `hearth_shop`，在 `noah_meeting` 播放入门转场。",
+      "transition_ids": [
+        "rain_door_to_pixel_cg"
+      ],
+      "line_source_id": "inline"
+    },
+    {
+      "beat_id": "loop_2_pixel_cg_01",
+      "loop_index": 2,
+      "day_index": 2,
+      "stage_id": "noah_meeting",
+      "map_id": "hearth_shop",
+      "cg_id": "pixel_cg_01",
+      "visual_cue_ids": [
+        "cold_rain_at_door",
+        "warm_hearth_light",
+        "erin_offers_dry_towel",
+        "erin_leaves_extra_bread"
+      ],
+      "dialogue_refs": [
+        {
+          "npc_id": "erin",
+          "dialogue_id": "erin_first_meeting"
+        }
+      ],
+      "minimum_confirm_sec": 2,
+      "action_ids": [
+        "finish_meeting"
+      ],
+      "expected_world_event_tags": [
+        "first_meeting_seen"
+      ],
+      "next_stage_id": "noah_martha",
+      "title": "雨夜初遇插画",
+      "planning_budget_sec": 40,
+      "trigger_id": "map_ready_once",
+      "trigger": "铺内 `noah_at_shop_door` 挂载确认并完成入门渐显。",
+      "camera": "像素插画 `pixel_cg_01`。门外冷蓝，炉边暖金。艾琳递来干巾，让出长凳一角。镜头重心始终放在递出的手和干巾。",
+      "sound_cues": [
+        {
+          "cue_id": "wet_boots_on_mat",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "towel_unfold",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "hearth_crackle",
+          "at_sec": 0
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "别光站在门框边上，外头风凉，往炉子这边挪几步。"
+        },
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "这条干巾还没用过，先擦擦头发吧。靴子放近些，一会儿就能烤干。"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_soft",
+          "text": "……谢谢。我身上沾了泥和水，站门口就好。"
+        },
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "木地板擦擦就好，人着凉了才不好办。来，把手擦干，别一直攥着拳头了。"
+        }
+      ],
+      "state": "地图确认后至少 2 秒，且渐显与对白走完，才接受 `finish_meeting`。写 `first_meeting_seen`，转 `noah_martha`。",
+      "transition_ids": [
+        "pixel_cg_to_shop"
+      ],
+      "line_source_id": "inline",
+      "confirm_requires": [
+        "map_ready",
+        "incoming_fade_finished",
+        "minimum_confirm_sec_elapsed",
+        "inline_lines_finished"
+      ]
+    },
+    {
+      "beat_id": "loop_2_martha_turn",
+      "loop_index": 2,
+      "day_index": 2,
+      "stage_id": "noah_martha",
+      "map_id": "hearth_shop",
+      "npc_id": "martha",
+      "service_method_id": "request_turn",
+      "fallback_dialogue_refs": [
+        {
+          "npc_id": "martha",
+          "dialogue_id": "martha_about_hearth"
+        },
+        {
+          "npc_id": "martha",
+          "dialogue_id": "martha_for_quiet"
+        }
+      ],
+      "expected_world_event_tags": [
+        "martha_turn_resolved"
+      ],
+      "expected_entry_ids": [
+        "clue_hearth_refuge"
+      ],
+      "next_stage_id": "noah_ai_line",
+      "title": "玛莎与炉边空位",
+      "planning_budget_sec": 25,
+      "trigger_id": "martha_interact",
+      "trigger": "回到可走动的铺内，主动找炉边的玛莎互动。",
+      "camera": "从长凳空着的一端取景。玛莎稍挪茶杯，给诺亚留出站的位置。选项显示后只提交一次请求。",
+      "sound_cues": [
+        {
+          "cue_id": "cup_on_wood",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "hearth_crackle",
+          "at_sec": 0
+        }
+      ],
+      "lines": [],
+      "state": "`AIService.request_turn` 只接两个固定选项。经远端校验或本地兜底后进入 `noah_ai_line`，记 `martha_turn_resolved` 和 `clue_hearth_refuge`。",
+      "transition_ids": [],
+      "npc_choices": [
+        {
+          "choice_id": "ask_about_hearth",
+          "utterance": "请问……我能在炉边坐一会儿吗？",
+          "portrait_id": "noah_soft",
+          "fallback_dialogue_id": "martha_about_hearth",
+          "fallback_text": "坐近些吧，孩子。外头雨冷，炉火正旺，我顺手给你倒杯热茶。",
+          "allowed_lines": [
+            {
+              "speaker_id": "martha",
+              "text": "坐近些吧，孩子。外头雨冷，炉火正旺，我顺手给你倒杯热茶。"
+            },
+            {
+              "speaker_id": "martha",
+              "text": "当然能坐。把手伸过来烤烤，指尖暖透了，整个人才松得下来。"
+            },
+            {
+              "speaker_id": "martha",
+              "text": "天一潮，艾琳那身旧烧伤落下的毛病又要发紧。你也往炉边挪挪，别硬扛寒气。",
+              "hint_id": "martha_old_injury"
+            }
+          ]
+        },
+        {
+          "choice_id": "ask_for_quiet",
+          "utterance": "我只是想安静待一会儿，不会打扰你们吧？",
+          "portrait_id": "noah_soft",
+          "fallback_dialogue_id": "martha_for_quiet",
+          "fallback_text": "不妨事。今晚谁也不催你开口，安心听一会儿柴火劈啪响吧。",
+          "allowed_lines": [
+            {
+              "speaker_id": "martha",
+              "text": "不妨事。今晚谁也不催你开口，安心听一会儿柴火劈啪响吧。"
+            },
+            {
+              "speaker_id": "martha",
+              "text": "我就在旁边配药，不吵你。等身子彻底暖透了，再起身不迟。"
+            }
+          ]
+        }
+      ],
+      "emotion_portrait_ids": {
+        "warm": "martha_warm",
+        "calm": "martha_calm",
+        "concerned": "martha_concerned"
+      }
+    },
+    {
+      "beat_id": "loop_2_martha_confirm",
+      "loop_index": 2,
+      "day_index": 2,
+      "stage_id": "noah_ai_line",
+      "map_id": "hearth_shop",
+      "action_ids": [
+        "confirm_ai_line"
+      ],
+      "next_stage_id": "noah_hearth",
+      "title": "确认炉边邀请",
+      "planning_budget_sec": 15,
+      "trigger_id": "ai_response_resolved",
+      "trigger": "玛莎的答复已经结算并展示。",
+      "camera": "保留玛莎原来的像素立绘表情，再切诺亚放松后的表情。杯沿热气留在两人中间。",
+      "sound_cues": [
+        {
+          "cue_id": "tea_steam_room_tone",
+          "at_sec": 0
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_soft",
+          "text": "……好。那我把剑先靠在长凳边。"
+        }
+      ],
+      "state": "答复看完后用已结算的 `request_id` 执行 `confirm_ai_line`，转入 `noah_hearth`。走到长凳前仍可调查。",
+      "transition_ids": [],
+      "inline_line_timing_id": "after_response_before_stage_commit"
+    },
+    {
+      "beat_id": "loop_2_hearth_rest",
+      "loop_index": 2,
+      "day_index": 2,
+      "stage_id": "noah_hearth",
+      "map_id": "hearth_shop",
+      "rest_choices": [
+        {
+          "rest_choice_id": "warm_by_fire",
+          "display_name": "烤火",
+          "visual_cue_id": "noah_opens_palms_to_fire",
+          "audio_cue_id": "hearth_crackle_near",
+          "lines": [
+            {
+              "speaker_id": "noah",
+              "portrait_id": "noah_soft",
+              "text": "炉火烤得掌心微微发痒。直到现在，我才发觉自己的手指一直僵着。"
+            }
+          ]
+        },
+        {
+          "rest_choice_id": "drink_tea",
+          "display_name": "喝茶",
+          "visual_cue_id": "noah_cups_hot_tea",
+          "audio_cue_id": "tea_pour",
+          "lines": [
+            {
+              "speaker_id": "noah",
+              "portrait_id": "noah_soft",
+              "text": "粗陶杯沿有点烫手。热茶咽下去，胸口那股发空的寒意才慢慢散开。"
+            }
+          ]
+        },
+        {
+          "rest_choice_id": "listen_to_hammering",
+          "display_name": "听打铁声",
+          "visual_cue_id": "noah_listens_with_open_hands",
+          "audio_cue_id": "morning_hammer_rhythm",
+          "lines": [
+            {
+              "speaker_id": "noah",
+              "portrait_id": "noah_soft",
+              "text": "这一回听得清清楚楚。奇怪……听着这阵敲铁声，我居然不急着赶路了。"
+            }
+          ]
+        }
+      ],
+      "action_ids": [
+        "start_hearth_rest"
+      ],
+      "advance_after_sec": 3,
+      "expected_loop_fatigue": 0,
+      "expected_world_event_tags": [
+        "hearth_rest_completed"
+      ],
+      "next_stage_id": "mvp_complete",
+      "title": "放下握剑的手",
+      "planning_budget_sec": 40,
+      "trigger_id": "hearth_bench_interact",
+      "trigger": "诺亚主动走到炉边长凳，确认任一休息选项。",
+      "camera": "把长凳、剑和双手留在同一画面。接入所选的 3 秒分支。暖色在第三秒从指尖漫到衣袖。",
+      "sound_cues": [
+        {
+          "cue_id": "sword_leans_on_bench",
+          "at_sec": 0
+        },
+        {
+          "cue_id": "hearth_crackle",
+          "at_sec": 0
+        }
+      ],
+      "lines": [],
+      "state": "`start_hearth_rest` 启动 3 秒有效时间。完成后清零疲惫与孤立余数，写 `hearth_rest_completed`，进入 `mvp_complete`。",
+      "transition_ids": []
+    },
+    {
+      "beat_id": "loop_2_mvp_complete",
+      "loop_index": 2,
+      "day_index": 2,
+      "stage_id": "mvp_complete",
+      "map_id": "hearth_shop",
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_soft",
+          "text": "炉里的火还旺着，外头的雨也没停……那我就再多坐一会儿吧。"
+        }
+      ],
+      "display_metric_ids": [
+        "day_index",
+        "loop_count",
+        "loop_fatigue"
+      ],
+      "expected_truth_flags": {
+        "knows_time_loop": true,
+        "knows_curse_truth": false,
+        "knows_bloodline": false
+      },
+      "title": "炉火留到最后",
+      "planning_budget_sec": 10,
+      "trigger_id": "stage_entered",
+      "trigger": "任一休息分支完成。",
+      "camera": "诺亚的手摊在膝上，剑靠着凳脚。艾琳的锤声慢下来，最后停一拍。镜头拉远到窗框，渐暗停在铺名。",
+      "sound_cues": [
+        {
+          "cue_id": "hearth_crackle_tail",
+          "at_sec": 0
+        }
+      ],
+      "state": "停止玩法输入。经既有 HUD 投影显示 `Day 2`、`周目 2` 和 `时间剥离感 0`，再显示结束卡。",
+      "transition_ids": [
+        "hearth_to_end"
+      ],
+      "end_card": {
+        "title": "炉火与余烬",
+        "subtitle": "试玩结束",
+        "show_after_transition_id": "hearth_to_end"
+      }
+    }
+  ],
+  "inspectables": [
+    {
+      "inspectable_id": "inspect_counter_bread",
+      "map_id": "hearth_shop",
+      "display_name": "柜角的凉面包",
+      "placement": "柜台右端，调查区独立于交货点。",
+      "requires_map_ready": true,
+      "variants": [
+        {
+          "protagonist_id": "erin",
+          "loop_indices": [
+            1,
+            2
+          ],
+          "stage_ids": [
+            "erin_forge",
+            "erin_sell",
+            "erin_close"
+          ],
+          "requires_free_move": true,
+          "repeat_policy_id": "once_per_loop_and_protagonist",
+          "visual_cue_ids": [
+            "erin_moves_spare_bread"
+          ],
+          "lines": [
+            {
+              "speaker_id": "erin",
+              "portrait_id": "elina_warm",
+              "text": "又下意识多烤了一小块……挪到里边盖好吧，省得沾上铁屑。总觉得店里少了个爱偷掰面包边吃的人。"
+            }
+          ]
+        },
+        {
+          "protagonist_id": "noah",
+          "loop_indices": [
+            2
+          ],
+          "stage_ids": [
+            "noah_martha",
+            "noah_hearth"
+          ],
+          "required_world_event_tags": [
+            "first_meeting_seen"
+          ],
+          "requires_free_move": true,
+          "repeat_policy_id": "once_per_loop_and_protagonist",
+          "visual_cue_ids": [
+            "noah_stops_before_touching_bread"
+          ],
+          "lines": [
+            {
+              "speaker_id": "noah",
+              "portrait_id": "noah_soft",
+              "text": "焦焦的麦香味……刚走近柜台，手就差点自己伸过去了。真奇怪，我明明是头一回来这儿。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "inspectable_id": "inspect_hearth_fire",
+      "map_id": "hearth_shop",
+      "display_name": "炉火",
+      "placement": "炉口侧边，调查区独立于长凳休息点。",
+      "requires_map_ready": true,
+      "variants": [
+        {
+          "protagonist_id": "erin",
+          "loop_indices": [
+            1,
+            2
+          ],
+          "stage_ids": [
+            "erin_forge",
+            "erin_sell",
+            "erin_close"
+          ],
+          "requires_free_move": true,
+          "repeat_policy_id": "once_per_loop_and_protagonist",
+          "visual_cue_ids": [
+            "erin_stirs_coals"
+          ],
+          "lines": [
+            {
+              "speaker_id": "erin",
+              "portrait_id": "elina_tired",
+              "text": "拨开浮灰，让底下的暗红炭火透口气。火烧旺的时候，屋里才不显得那么空。"
+            }
+          ]
+        },
+        {
+          "protagonist_id": "noah",
+          "loop_indices": [
+            2
+          ],
+          "stage_ids": [
+            "noah_martha",
+            "noah_hearth"
+          ],
+          "required_world_event_tags": [
+            "first_meeting_seen"
+          ],
+          "requires_free_move": true,
+          "repeat_policy_id": "once_per_loop_and_protagonist",
+          "visual_cue_ids": [
+            "noah_unclenches_jaw"
+          ],
+          "lines": [
+            {
+              "speaker_id": "noah",
+              "portrait_id": "noah_soft",
+              "text": "火星噼啪炸开的那一下，我才发觉自己一直咬着牙关。这团火光……看着莫名让人犯困。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "inspectable_id": "inspect_old_smith_photo",
+      "map_id": "hearth_shop",
+      "display_name": "旧铁匠照片",
+      "placement": "靠柜台的墙面，取景仅含旧铁匠和锻台。",
+      "requires_map_ready": true,
+      "variants": [
+        {
+          "protagonist_id": "erin",
+          "loop_indices": [
+            1,
+            2
+          ],
+          "stage_ids": [
+            "erin_forge",
+            "erin_sell",
+            "erin_close"
+          ],
+          "requires_free_move": true,
+          "repeat_policy_id": "once_per_loop_and_protagonist",
+          "visual_cue_ids": [
+            "erin_wipes_frame_corner"
+          ],
+          "lines": [
+            {
+              "speaker_id": "erin",
+              "portrait_id": "elina_warm",
+              "text": "拍这张时，师傅非要把铁锤擦得锃亮，结果自己脸上抹了一道黑炭灰。一晃这么多年了。"
+            }
+          ]
+        },
+        {
+          "protagonist_id": "noah",
+          "loop_indices": [
+            2
+          ],
+          "stage_ids": [
+            "noah_martha",
+            "noah_hearth"
+          ],
+          "required_world_event_tags": [
+            "first_meeting_seen"
+          ],
+          "requires_free_move": true,
+          "repeat_policy_id": "once_per_loop_and_protagonist",
+          "visual_cue_ids": [
+            "noah_watches_smith_silhouette"
+          ],
+          "lines": [
+            {
+              "speaker_id": "noah",
+              "portrait_id": "noah_guarded",
+              "text": "照片里的老铁匠抡锤前也习惯先垫一下脚……难怪刚才隔着雨帘，我看屋里的影子觉得眼熟。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "inspectable_id": "inspect_blue_check_hammer",
+      "map_id": "hearth_shop",
+      "display_name": "围裙暗袋",
+      "placement": "锻台侧架，镜头只拍架上的铁锤。",
+      "requires_map_ready": true,
+      "variants": [
+        {
+          "protagonist_id": "erin",
+          "loop_indices": [
+            1,
+            2
+          ],
+          "stage_ids": [
+            "erin_forge",
+            "erin_sell",
+            "erin_close"
+          ],
+          "requires_free_move": true,
+          "repeat_policy_id": "once_per_loop_and_protagonist",
+          "visual_cue_ids": [
+            "erin_tightens_hammer_wrap"
+          ],
+          "lines": [
+            {
+              "speaker_id": "erin",
+              "portrait_id": "elina_tired",
+              "text": "蓝格边又露出来了。先塞好，免得蹭上炭灰。"
+            }
+          ]
+        },
+        {
+          "protagonist_id": "noah",
+          "loop_indices": [
+            2
+          ],
+          "stage_ids": [
+            "noah_martha",
+            "noah_hearth"
+          ],
+          "required_world_event_tags": [
+            "first_meeting_seen"
+          ],
+          "requires_free_move": true,
+          "repeat_policy_id": "once_per_loop_and_protagonist",
+          "visual_cue_ids": [
+            "noah_rubs_left_wrist"
+          ],
+          "lines": [
+            {
+              "speaker_id": "noah",
+              "portrait_id": "noah_guarded",
+              "text": "发白的蓝格纹，边角还有点被火燎过的焦痕……只是盯着它看，我左手腕怎么先发烫了？"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ambient_barks": [
+    {
+      "bark_id": "barton_dusk_bark",
+      "npc_id": "barton",
+      "map_id": "town_street",
+      "loop_index": 1,
+      "time_of_day": "dusk",
+      "weather_id": "clear",
+      "stage_ids": [
+        "noah_barton",
+        "noah_patrol"
+      ],
+      "placement": "石板路边",
+      "trigger_id": "free_roam_proximity",
+      "radius_px": 36,
+      "display_sec": 1.6,
+      "max_plays_per_loop": 1,
+      "text": "天黑前可得回来！"
+    },
+    {
+      "bark_id": "martha_dusk_bark",
+      "npc_id": "martha",
+      "map_id": "town_street",
+      "loop_index": 1,
+      "time_of_day": "dusk",
+      "weather_id": "clear",
+      "stage_ids": [
+        "noah_barton",
+        "noah_patrol"
+      ],
+      "placement": "街口屋檐下",
+      "trigger_id": "free_roam_proximity",
+      "radius_px": 36,
+      "display_sec": 1.6,
+      "max_plays_per_loop": 1,
+      "text": "起露了，收药草。"
+    },
+    {
+      "bark_id": "toby_dusk_bark",
+      "npc_id": "toby",
+      "map_id": "town_street",
+      "loop_index": 1,
+      "time_of_day": "dusk",
+      "weather_id": "clear",
+      "stage_ids": [
+        "noah_barton",
+        "noah_patrol"
+      ],
+      "placement": "报摊旁",
+      "trigger_id": "free_roam_proximity",
+      "radius_px": 36,
+      "display_sec": 1.6,
+      "max_plays_per_loop": 1,
+      "text": "最后一份晚报啦！"
+    },
+    {
+      "bark_id": "barton_night_bark",
+      "npc_id": "barton",
+      "map_id": "town_street",
+      "loop_index": 2,
+      "time_of_day": "night",
+      "weather_id": "rain",
+      "stage_ids": [
+        "noah_barton",
+        "noah_toby"
+      ],
+      "placement": "街灯下",
+      "trigger_id": "free_roam_proximity",
+      "radius_px": 36,
+      "display_sec": 1.6,
+      "max_plays_per_loop": 1,
+      "text": "护好剑鞘别进水！"
+    },
+    {
+      "bark_id": "martha_night_bark",
+      "npc_id": "martha",
+      "map_id": "town_street",
+      "loop_index": 2,
+      "time_of_day": "night",
+      "weather_id": "rain",
+      "stage_ids": [
+        "noah_barton",
+        "noah_toby"
+      ],
+      "placement": "铺门斜对面的檐下",
+      "trigger_id": "free_roam_proximity",
+      "radius_px": 36,
+      "display_sec": 1.6,
+      "max_plays_per_loop": 1,
+      "text": "石板滑，慢点走。"
+    },
+    {
+      "bark_id": "toby_night_bark",
+      "npc_id": "toby",
+      "map_id": "town_street",
+      "loop_index": 2,
+      "time_of_day": "night",
+      "weather_id": "rain",
+      "stage_ids": [
+        "noah_barton",
+        "noah_toby"
+      ],
+      "placement": "报摊至铺门的屋檐下",
+      "trigger_id": "free_roam_proximity",
+      "radius_px": 36,
+      "display_sec": 1.6,
+      "max_plays_per_loop": 1,
+      "text": "哇，报纸要湿透啦！"
+    }
+  ]
+}

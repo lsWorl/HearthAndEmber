@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "map_id": "graywood",
+  "mvp_encounter": {
+    "loop_index": 1,
+    "basic_enemy_id": "gray_mist_slime",
+    "alternate_basic_enemy_ids": ["woodland_wolf"],
+    "basic_spawn_count": 1,
+    "elite_enemy_id": "rampant_woodland_beast",
+    "elite_spawn_count": 1,
+    "drops_enabled": false
+  },
+  "enemies": [
+    {
+      "enemy_id": "gray_mist_slime",
+      "entity_id": "basic_enemy",
+      "display_name": "灰雾史莱姆",
+      "hp": 30,
+      "attack_damage": 6,
+      "windup_sec": 0.4,
+      "recovery_sec": 1.2,
+      "attack_range_px": 12,
+      "min_target_hp": 1,
+      "drop_material_ids": ["mist_herb"]
+    },
+    {
+      "enemy_id": "woodland_wolf",
+      "entity_id": "basic_enemy",
+      "display_name": "林地野狼",
+      "hp": 30,
+      "attack_damage": 6,
+      "windup_sec": 0.4,
+      "recovery_sec": 1.2,
+      "attack_range_px": 12,
+      "min_target_hp": 1,
+      "drop_material_ids": ["mist_herb"]
+    },
+    {
+      "enemy_id": "rampant_woodland_beast",
+      "entity_id": "elite_enemy",
+      "display_name": "暴走林地巨兽",
+      "hp": 90,
+      "attack_damage": 30,
+      "drop_material_ids": ["iron_ore"],
+      "first_loop_encounter": {
+        "stage_id": "noah_elite",
+        "attack_at_sec": 1.2,
+        "damage_rule_id": "target_current_hp",
+        "movement_locked": true,
+        "combat_locked": true,
+        "exit_locked": true,
+        "can_damage_elite": false,
+        "ignores_dodge": true,
+        "ambient_gain": 0.3,
+        "vignette_opacity": 0.5,
+        "telegraph_cue_ids": ["forest_ambience_dips", "beast_shadow_fills_path"],
+        "impact_cue_id": "beast_impact"
+      }
+    }
+  ],
+  "events": [
+    {
+      "event_id": "forest_entry_monologue",
+      "story_beat_id": "loop_1_graywood_patrol",
+      "trigger_id": "map_ready",
+      "loop_index": 1,
+      "stage_id": "noah_patrol",
+      "map_id": "graywood",
+      "spawn_id": "noah_at_forest_gate",
+      "once_per_loop": true,
+      "required_sword_owner_id": "noah",
+      "item_id": "hearth_sword",
+      "visual_cue_ids": ["noah_tests_sword_grip", "noah_practice_swing"],
+      "lines": [
+        {"speaker_id":"noah","portrait_id":"noah_guarded","text":"这把无名铁剑一抬起来，手指自己就找到了位置。怪了，怎么会这么顺手？"}
+      ]
+    },
+    {
+      "event_id": "forest_first_death_fragments",
+      "story_beat_id": "loop_1_automatic_rewind",
+      "trigger_id": "stage_entered",
+      "loop_index": 1,
+      "stage_id": "noah_awakening",
+      "map_id": "graywood",
+      "required_noah_hp": 0,
+      "required_world_event_tags": ["first_death"],
+      "required_truth_flags": {"knows_time_loop":false,"knows_curse_truth":false,"knows_bloodline":false},
+      "once_per_loop": true,
+      "show_game_over": false,
+      "show_hud": false,
+      "requires_confirmation": false,
+      "duration_sec": 1.5,
+      "fragments": [
+        {"start_sec":0.0,"end_sec":0.3,"visual_cue_id":"vision_fades_black","text":"眼前一点点黑下去。"},
+        {"start_sec":0.3,"end_sec":0.8,"audio_cue_id":"morning_hammer_rhythm","audio_treatment_id":"bright_hammer_in_muted_forest","text":"叮当，叮当。"},
+        {"start_sec":0.8,"end_sec":1.1,"visual_cue_id":"blurred_hearth_glow","text":"黑暗里闪过一团暖光。"},
+        {"start_sec":1.1,"end_sec":1.5,"visual_cue_id":"white_flash_then_reverse","text":"白光一晃，落叶倒飞回枝头。"}
+      ],
+      "on_complete": {
+        "caller_id": "game_state",
+        "method_owner_id": "loop_manager",
+        "method_id": "complete_rewind",
+        "expected_truth_flag_changes": {"knows_time_loop":true},
+        "preserved_entry_ids": ["note_barton_loan"],
+        "expected_entry_ids": ["clue_first_rewind"],
+        "next_loop_index": 2,
+        "next_day_index": 1,
+        "next_stage_id": "erin_forge"
+      }
+    },
+    {
+      "event_id": "noah_day_one_waking_cutaway",
+      "story_beat_id": "loop_2_shop_open",
+      "trigger_id": "map_ready",
+      "loop_index": 2,
+      "day_index": 1,
+      "stage_id": "erin_forge",
+      "map_id": "hearth_shop",
+      "controlled_protagonist_id": "erin",
+      "required_truth_flags": {"knows_time_loop":true,"knows_curse_truth":false,"knows_bloodline":false},
+      "required_entry_ids": ["note_barton_loan","clue_first_rewind"],
+      "once_per_loop": true,
+      "presentation_id": "noninteractive_cutaway",
+      "play_before_dialogue_id": "barton_shop_order",
+      "requires_confirmation": false,
+      "duration_sec": 4.5,
+      "visual_cue_ids": ["noah_wakes_in_morning_light","noah_uninjured_hands","noah_torn_notebook_page"],
+      "lines": [
+        {"start_sec":0.0,"end_sec":1.8,"speaker_id":"noah","portrait_id":"noah_guarded","text":"手上连道口子都没有。"},
+        {"start_sec":1.8,"end_sec":4.5,"speaker_id":"noah","portrait_id":"noah_guarded","text":"这半页还在包里。巴顿那句话，我真是梦见的？"}
+      ]
+    }
+  ]
+}

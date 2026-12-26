@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bdk681ot1iwfc"]
+
+[ext_resource type="Script" uid="uid://wccl4p8aytdn" path="res://tests/mvp_checks.gd" id="1_checks"]
+
+[node name="MvpChecksRunner" type="Node" unique_id=748817910]
+script = ExtResource("1_checks")

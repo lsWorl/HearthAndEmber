@@ -1,0 +1,230 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/forge_minigame.gd" id="1_forge"]
+[ext_resource type="Texture2D" path="res://assets/icons/forge_hammer.png" id="2_hammer"]
+[ext_resource type="Texture2D" path="res://assets/icons/iron_ore.png" id="3_ore"]
+[ext_resource type="Texture2D" path="res://assets/icons/hearth_sword.png" id="4_sword"]
+[ext_resource type="Shader" path="res://assets/ui/frosted_modal.gdshader" id="5_frost"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_forge"]
+shader = ExtResource("5_frost")
+shader_parameter/tint = Color(0.084, 0.046, 0.05, 0.54)
+shader_parameter/blur_level = 2.2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_forge_panel"]
+bg_color = Color(0.069, 0.054, 0.065, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.5, 0.24, 1)
+anti_aliasing = false
+
+[node name="ForgeMinigame" type="CanvasLayer"]
+process_mode = 1
+layer = 35
+visible = false
+script = ExtResource("1_forge")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_forge")
+texture_filter = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.02, 0.03, 0.58)
+
+[node name="CenterPanel" type="PanelContainer" parent="Backdrop"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -270.0
+offset_right = 440.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_forge_panel")
+
+[node name="Margin" type="MarginContainer" parent="Backdrop/CenterPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 27
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 27
+
+[node name="VBox" type="VBoxContainer" parent="Backdrop/CenterPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 17
+
+[node name="HeaderRow" type="HBoxContainer" parent="Backdrop/CenterPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HammerIcon" type="TextureRect" parent="Backdrop/CenterPanel/Margin/VBox/HeaderRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("2_hammer")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="Backdrop/CenterPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.62, 1)
+theme_override_font_sizes/font_size = 58
+text = "暖炉铁砧 · 锻造委托"
+
+[node name="RecipeRow" type="HBoxContainer" parent="Backdrop/CenterPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 17
+
+[node name="OreIcon" type="TextureRect" parent="Backdrop/CenterPanel/Margin/VBox/RecipeRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(41, 41)
+layout_mode = 2
+texture = ExtResource("3_ore")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RecipeLabel" type="Label" parent="Backdrop/CenterPanel/Margin/VBox/RecipeRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "消耗 铁矿石 ×2 → 锻造「无名铁剑」"
+
+[node name="ModeSelectBox" type="VBoxContainer" parent="Backdrop/CenterPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NormalModeBtn" type="Button" parent="Backdrop/CenterPanel/Margin/VBox/ModeSelectBox"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+text = "▶ 普通锻造"
+alignment = 0
+
+[node name="ForcedModeBtn" type="Button" parent="Backdrop/CenterPanel/Margin/VBox/ModeSelectBox"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 28
+text = "  趁热加锤"
+alignment = 0
+
+[node name="ModeDescLabel" type="Label" parent="Backdrop/CenterPanel/Margin/VBox/ModeSelectBox"]
+custom_minimum_size = Vector2(802, 75)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.78, 0.66, 1)
+theme_override_font_sizes/font_size = 28
+text = "按平时的节奏打三锤。"
+autowrap_mode = 3
+
+[node name="StrikeBox" type="VBoxContainer" parent="Backdrop/CenterPanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="StrikeRow" type="HBoxContainer" parent="Backdrop/CenterPanel/Margin/VBox/StrikeBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="StrikeLbl" type="Label" parent="Backdrop/CenterPanel/Margin/VBox/StrikeBox/StrikeRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "锤击判定："
+
+[node name="Gem1" type="ColorRect" parent="Backdrop/CenterPanel/Margin/VBox/StrikeBox/StrikeRow"]
+custom_minimum_size = Vector2(41, 27)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.28, 0.22, 0.2, 1)
+
+[node name="Gem2" type="ColorRect" parent="Backdrop/CenterPanel/Margin/VBox/StrikeBox/StrikeRow"]
+custom_minimum_size = Vector2(41, 27)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.28, 0.22, 0.2, 1)
+
+[node name="Gem3" type="ColorRect" parent="Backdrop/CenterPanel/Margin/VBox/StrikeBox/StrikeRow"]
+custom_minimum_size = Vector2(41, 27)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.28, 0.22, 0.2, 1)
+
+[node name="BarTrack" type="ColorRect" parent="Backdrop/CenterPanel/Margin/VBox/StrikeBox"]
+custom_minimum_size = Vector2(748, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.2, 0.16, 0.16, 1)
+
+[node name="SweetZone" type="ColorRect" parent="Backdrop/CenterPanel/Margin/VBox/StrikeBox/BarTrack"]
+layout_mode = 0
+offset_left = 218.0
+offset_top = 3.0
+offset_right = 530.0
+offset_bottom = 51.0
+color = Color(0.86, 0.56, 0.18, 0.95)
+
+[node name="CenterMark" type="ColorRect" parent="Backdrop/CenterPanel/Margin/VBox/StrikeBox/BarTrack"]
+layout_mode = 0
+offset_left = 371.0
+offset_right = 377.0
+offset_bottom = 54.0
+color = Color(1, 0.95, 0.7, 1)
+
+[node name="Cursor" type="ColorRect" parent="Backdrop/CenterPanel/Margin/VBox/StrikeBox/BarTrack"]
+layout_mode = 0
+offset_top = -3.0
+offset_right = 20.0
+offset_bottom = 58.0
+color = Color(1, 1, 1, 1)
+
+[node name="FeedbackLabel" type="Label" parent="Backdrop/CenterPanel/Margin/VBox/StrikeBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "在金色精准区内按 Space 敲击！"
+horizontal_alignment = 1
+
+[node name="ResultBox" type="VBoxContainer" parent="Backdrop/CenterPanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 17
+
+[node name="ResultHeader" type="HBoxContainer" parent="Backdrop/CenterPanel/Margin/VBox/ResultBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="SwordIcon" type="TextureRect" parent="Backdrop/CenterPanel/Margin/VBox/ResultBox/ResultHeader"]
+texture_filter = 1
+custom_minimum_size = Vector2(61, 61)
+layout_mode = 2
+texture = ExtResource("4_sword")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResultTitle" type="Label" parent="Backdrop/CenterPanel/Margin/VBox/ResultBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
+theme_override_font_sizes/font_size = 32
+text = "锻造完成：「无名铁剑」"
+horizontal_alignment = 1
+
+[node name="ResultDetail" type="Label" parent="Backdrop/CenterPanel/Margin/VBox/ResultBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "品质 3 / 3 · 预计交付售价 18 金币"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FooterHint" type="Label" parent="Backdrop/CenterPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.68, 0.58, 1)
+theme_override_font_sizes/font_size = 20
+text = "W/S 切换方式 | Space 开始打铁"
+horizontal_alignment = 1

@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "suite_id": "martha_ai_service_protocol",
+  "protocol_version": 1,
+  "timeout_ms": 2500,
+  "fixture": {
+    "adapter_id": "http",
+    "initial_stage_id": "noah_martha",
+    "scene_epoch": 9,
+    "map_ready": true,
+    "context": {
+      "loop_index": 2,
+      "truth_flags": {
+        "knows_time_loop": true,
+        "knows_curse_truth": false,
+        "knows_bloodline": false
+      },
+      "world_event_tags": [
+        "first_meeting_seen"
+      ],
+      "allowed_hint_ids": [
+        "martha_old_injury"
+      ],
+      "scene": {
+        "map_id": "hearth_shop",
+        "time_of_day": "night",
+        "weather_id": "rain"
+      },
+      "npc": {
+        "npc_id": "martha",
+        "affection": 0,
+        "memory_tags": []
+      },
+      "player_choice": {
+        "choice_id": "ask_about_hearth",
+        "utterance": "我能在炉边坐一会儿吗？"
+      },
+      "response_options": {
+        "dialogue": [
+          "坐近些，炉火正旺。我给你倒杯热茶。",
+          "当然能坐。把手伸过来烤烤，从指尖开始就好。",
+          "艾琳的旧伤一遇潮气就犯。你也往炉边挪挪，暖一点。"
+        ],
+        "emotion": [
+          "warm",
+          "calm"
+        ],
+        "affection_delta": [
+          0,
+          1
+        ]
+      }
+    },
+    "responses_by_id": {
+      "allowed_remote": {
+        "dialogue": "当然能坐。把手伸过来烤烤，从指尖开始就好。",
+        "emotion": "calm",
+        "affection_delta": 1,
+        "unlock_clue_id": "clue_hearth_refuge",
+        "shop_action": null
+      },
+      "hearth_local_fallback": {
+        "dialogue": "坐近些，炉火正旺。我给你倒杯热茶。",
+        "emotion": "warm",
+        "affection_delta": 0,
+        "unlock_clue_id": "clue_hearth_refuge",
+        "shop_action": {
+          "action_id": "suggest_hearth_rest"
+        }
+      }
+    },
+    "common_expectations": {
+      "transport_start_count": 1,
+      "turn_requested_count": 1,
+      "turn_resolved_count": 1,
+      "turn_cancelled_count": 0,
+      "resolved_request_id_matches_accepted": true,
+      "active_request_id_after": 0,
+      "stage_id_after_resolution": "noah_ai_line",
+      "stage_id_after_confirmation": "noah_hearth",
+      "world_event_tag": "martha_turn_resolved",
+      "world_event_write_count": 1,
+      "clue_id": "clue_hearth_refuge",
+      "clue_write_count": 1,
+      "npc_memory_tag": "offered_hearth_rest",
+      "shop_gold_unchanged": true,
+      "shop_materials_unchanged": true,
+      "noah_materials_unchanged": true
+    }
+  },
+  "cases": [
+    {
+      "case_id": "valid_json_before_deadline",
+      "transport_completions": [
+        {
+          "at_ms": 2499,
+          "transport_ok": true,
+          "status_code": 200,
+          "response_body": "{\"dialogue\":\"当然能坐。把手伸过来烤烤，从指尖开始就好。\",\"emotion\":\"calm\",\"affection_delta\":1,\"unlock_clue_id\":\"clue_hearth_refuge\",\"shop_action\":null}"
+        }
+      ],
+      "observe_until_ms": 2501,
+      "expected": {
+        "source_id": "remote",
+        "reason_code": "",
+        "settled_at_ms": 2499,
+        "affection_after": 1,
+        "response_id": "allowed_remote"
+      }
+    },
+    {
+      "case_id": "missing_required_shop_action",
+      "transport_completions": [
+        {
+          "at_ms": 50,
+          "transport_ok": true,
+          "status_code": 200,
+          "response_body": "{\"dialogue\":\"当然能坐。把手伸过来烤烤，从指尖开始就好。\",\"emotion\":\"calm\",\"affection_delta\":1,\"unlock_clue_id\":\"clue_hearth_refuge\"}"
+        }
+      ],
+      "observe_until_ms": 2501,
+      "expected": {
+        "source_id": "local",
+        "reason_code": "schema_invalid",
+        "settled_at_ms": 50,
+        "affection_after": 0,
+        "response_id": "hearth_local_fallback"
+      }
+    },
+    {
+      "case_id": "markdown_fenced_json",
+      "transport_completions": [
+        {
+          "at_ms": 75,
+          "transport_ok": true,
+          "status_code": 200,
+          "response_body": "```json\n{\"dialogue\":\"当然能坐。把手伸过来烤烤，从指尖开始就好。\",\"emotion\":\"calm\",\"affection_delta\":1,\"unlock_clue_id\":\"clue_hearth_refuge\",\"shop_action\":null}\n```"
+        }
+      ],
+      "observe_until_ms": 2501,
+      "expected": {
+        "source_id": "local",
+        "reason_code": "invalid_json",
+        "settled_at_ms": 75,
+        "affection_after": 0,
+        "response_id": "hearth_local_fallback"
+      }
+    },
+    {
+      "case_id": "timeout_at_deadline_and_late_callback",
+      "transport_completions": [
+        {
+          "at_ms": 2500,
+          "transport_ok": true,
+          "status_code": 200,
+          "response_body": "{\"dialogue\":\"当然能坐。把手伸过来烤烤，从指尖开始就好。\",\"emotion\":\"calm\",\"affection_delta\":1,\"unlock_clue_id\":\"clue_hearth_refuge\",\"shop_action\":null}"
+        },
+        {
+          "at_ms": 2600,
+          "transport_ok": true,
+          "status_code": 200,
+          "response_body": "{\"dialogue\":\"当然能坐。把手伸过来烤烤，从指尖开始就好。\",\"emotion\":\"calm\",\"affection_delta\":1,\"unlock_clue_id\":\"clue_hearth_refuge\",\"shop_action\":null}"
+        }
+      ],
+      "observe_until_ms": 2600,
+      "expected": {
+        "source_id": "local",
+        "reason_code": "timeout",
+        "settled_at_ms": 2500,
+        "affection_after": 0,
+        "response_id": "hearth_local_fallback"
+      }
+    },
+    {
+      "case_id": "schema_valid_spoiler_rejected",
+      "transport_completions": [
+        {
+          "at_ms": 120,
+          "transport_ok": true,
+          "status_code": 200,
+          "response_body": "{\"dialogue\":\"这段日子你已经轮回过，镇上的人都记得。\",\"emotion\":\"calm\",\"affection_delta\":1,\"unlock_clue_id\":\"clue_hearth_refuge\",\"shop_action\":null}"
+        }
+      ],
+      "observe_until_ms": 2501,
+      "expected": {
+        "source_id": "local",
+        "reason_code": "content_disallowed",
+        "settled_at_ms": 120,
+        "affection_after": 0,
+        "response_id": "hearth_local_fallback"
+      }
+    }
+  ]
+}

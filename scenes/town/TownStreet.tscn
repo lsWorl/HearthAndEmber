@@ -1,0 +1,314 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/scenery_layers.gd" id="FX_scenery"]
+[ext_resource type="Texture2D" path="res://assets/scenery/street_foreground.png" id="FX_foreground"]
+[ext_resource type="Texture2D" path="res://assets/scenery/street_booth.png" id="FX_booth"]
+[ext_resource type="Script" path="res://scripts/actor_contact_shadow.gd" id="FX_shadow"]
+[ext_resource type="Script" path="res://scripts/town_street.gd" id="1_street"]
+[ext_resource type="Script" path="res://scripts/interactable_zone.gd" id="2_interact"]
+[ext_resource type="Texture2D" path="res://assets/props/barton_npc.png" id="3_barton"]
+[ext_resource type="Texture2D" path="res://assets/props/martha_npc.png" id="4_martha"]
+[ext_resource type="Texture2D" path="res://assets/props/toby_npc.png" id="5_toby"]
+[ext_resource type="Texture2D" path="res://assets/props/pixel_rain.png" id="6_rain"]
+[ext_resource type="Texture2D" path="res://assets/props/pixel_splash.png" id="7_splash"]
+[ext_resource type="Texture2D" path="res://assets/props/hearth_glow_light.png" id="8_glow"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rain"]
+emission_shape = 3
+emission_box_extents = Vector3(300, 4, 0)
+direction = Vector3(-0.28, 0.96, 0)
+spread = 3.0
+initial_velocity_min = 245.0
+initial_velocity_max = 295.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_splash"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.690196, 0.8, 0.882353, 0.737255, 0.690196, 0.8, 0.882353, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_splash"]
+gradient = SubResource("Gradient_splash")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_splash"]
+direction = Vector3(0, -1, 0)
+spread = 55.0
+initial_velocity_min = 14.0
+initial_velocity_max = 35.0
+gravity = Vector3(0, 190, 0)
+color_ramp = SubResource("GradientTexture1D_splash")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_street_h"]
+size = Vector2(448, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_street_v"]
+size = Vector2(16, 160)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bark_36"]
+radius = 36.0
+
+[node name="TownStreet" type="Node2D"]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("1_street")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+offset_top = -16.0
+offset_left = -16.0
+z_index = -14
+offset_right = 496.0
+offset_bottom = 286.0
+color = Color(0.08, 0.1, 0.14, 1)
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+z_index = -9
+texture_filter = 1
+
+[node name="BuildingLayer" type="TileMapLayer" parent="."]
+z_index = -9
+texture_filter = 1
+
+[node name="WeatherModulate" type="CanvasModulate" parent="."]
+color = Color(0.92, 0.8, 0.72, 1)
+
+[node name="ShopShuttersOverlay" type="ColorRect" parent="."]
+offset_left = 98.0
+offset_top = 98.0
+offset_right = 110.0
+offset_bottom = 110.0
+color = Color(0.22, 0.15, 0.11, 0.85)
+
+[node name="ShopWindowGlow" type="PointLight2D" parent="."]
+texture_filter = 2
+visible = false
+position = Vector2(104, 106)
+color = Color(1, 0.72, 0.36, 1)
+energy = 1.15
+texture = ExtResource("8_glow")
+texture_scale = 2.0
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(240, 102)
+shape = SubResource("RectangleShape2D_street_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(240, 224)
+shape = SubResource("RectangleShape2D_street_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(20, 162)
+shape = SubResource("RectangleShape2D_street_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(460, 162)
+shape = SubResource("RectangleShape2D_street_v")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="noah_at_square" type="Marker2D" parent="Spawns"]
+position = Vector2(204, 162)
+
+[node name="noah_at_street_gate" type="Marker2D" parent="Spawns"]
+position = Vector2(408, 162)
+
+[node name="Interactables" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="npc_barton" type="Node2D" parent="Interactables"]
+position = Vector2(276, 148)
+script = ExtResource("2_interact")
+interact_id = "npc_barton"
+display_label = "老佣兵巴顿"
+placeholder_size = Vector2(18, 22)
+draw_placeholder_box = false
+
+[node name="BartonSprite" type="Sprite2D" parent="Interactables/npc_barton"]
+texture_filter = 1
+position = Vector2(0, -10)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("3_barton")
+
+[node name="npc_martha" type="Node2D" parent="Interactables"]
+position = Vector2(216, 124)
+script = ExtResource("2_interact")
+interact_id = "npc_martha"
+display_label = "草药婆婆玛莎"
+placeholder_size = Vector2(16, 20)
+draw_placeholder_box = false
+
+[node name="MarthaSprite" type="Sprite2D" parent="Interactables/npc_martha"]
+texture_filter = 1
+position = Vector2(0, -10)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("4_martha")
+
+[node name="npc_toby" type="Node2D" parent="Interactables"]
+position = Vector2(154, 186)
+script = ExtResource("2_interact")
+interact_id = "npc_toby"
+display_label = "报童托比"
+placeholder_size = Vector2(16, 20)
+draw_placeholder_box = false
+
+[node name="TobySprite" type="Sprite2D" parent="Interactables/npc_toby"]
+texture_filter = 1
+position = Vector2(0, -10)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("5_toby")
+
+[node name="shop_entrance" type="Node2D" parent="Interactables"]
+position = Vector2(104, 118)
+script = ExtResource("2_interact")
+interact_id = "shop_entrance"
+display_label = "暖炉武器铺门口"
+placeholder_size = Vector2(22, 14)
+draw_placeholder_box = false
+
+[node name="street_to_graywood" type="Node2D" parent="Interactables"]
+position = Vector2(438, 162)
+script = ExtResource("2_interact")
+draw_placeholder_box = false
+interact_id = "street_to_graywood"
+display_label = "前往灰雾森林"
+placeholder_color = Color(0.28, 0.56, 0.36, 0.7)
+placeholder_size = Vector2(16, 36)
+
+[node name="ProximityTriggers" type="Node2D" parent="."]
+
+[node name="BartonBarkArea" type="Area2D" parent="ProximityTriggers"]
+position = Vector2(276, 148)
+monitoring = true
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="ProximityTriggers/BartonBarkArea"]
+shape = SubResource("CircleShape2D_bark_36")
+
+[node name="MarthaBarkArea" type="Area2D" parent="ProximityTriggers"]
+position = Vector2(216, 124)
+monitoring = true
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="ProximityTriggers/MarthaBarkArea"]
+shape = SubResource("CircleShape2D_bark_36")
+
+[node name="TobyBarkArea" type="Area2D" parent="ProximityTriggers"]
+position = Vector2(154, 186)
+monitoring = true
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="ProximityTriggers/TobyBarkArea"]
+shape = SubResource("CircleShape2D_bark_36")
+
+[node name="PuddleSplashes" type="Node2D" parent="."]
+z_index = 18
+
+[node name="Splash1" type="GPUParticles2D" parent="PuddleSplashes"]
+texture_filter = 1
+position = Vector2(132, 168)
+emitting = false
+amount = 6
+process_material = SubResource("ParticleProcessMaterial_splash")
+texture = ExtResource("7_splash")
+lifetime = 0.18
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 30
+interpolate = false
+fract_delta = false
+
+[node name="Splash2" type="GPUParticles2D" parent="PuddleSplashes"]
+texture_filter = 1
+position = Vector2(246, 182)
+emitting = false
+amount = 6
+process_material = SubResource("ParticleProcessMaterial_splash")
+texture = ExtResource("7_splash")
+lifetime = 0.18
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 30
+interpolate = false
+fract_delta = false
+
+[node name="Splash3" type="GPUParticles2D" parent="PuddleSplashes"]
+texture_filter = 1
+position = Vector2(328, 152)
+emitting = false
+amount = 6
+process_material = SubResource("ParticleProcessMaterial_splash")
+texture = ExtResource("7_splash")
+lifetime = 0.18
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 30
+interpolate = false
+fract_delta = false
+
+[node name="Splash4" type="GPUParticles2D" parent="PuddleSplashes"]
+texture_filter = 1
+position = Vector2(388, 178)
+emitting = false
+amount = 6
+process_material = SubResource("ParticleProcessMaterial_splash")
+texture = ExtResource("7_splash")
+lifetime = 0.18
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 30
+interpolate = false
+fract_delta = false
+
+[node name="RainParticles" type="GPUParticles2D" parent="."]
+visible = false
+texture_filter = 1
+z_index = 26
+position = Vector2(300, -14)
+emitting = false
+amount = 96
+process_material = SubResource("ParticleProcessMaterial_rain")
+texture = ExtResource("6_rain")
+lifetime = 1.4
+preprocess = 1.4
+visibility_rect = Rect2(-600, -48, 1200, 400)
+local_coords = false
+fixed_fps = 30
+interpolate = false
+fract_delta = false
+
+[node name="RainTintVeil" type="ColorRect" parent="."]
+visible = false
+z_index = 25
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.16, 0.25, 0.44, 0.055)
+
+[node name="SceneryAtmosphere" type="Node2D" parent="."]
+z_index = -3
+script = ExtResource("FX_scenery")
+map_style = "street"
+
+[node name="ForegroundSilhouette" type="Sprite2D" parent="."]
+z_index = 14
+texture_filter = 1
+centered = false
+texture = ExtResource("FX_foreground")
+
+[node name="Newsstand" type="Sprite2D" parent="."]
+position = Vector2(152, 181)
+offset = Vector2(-152, -181)
+centered = false
+texture = ExtResource("FX_booth")
+
+[node name="ContactShadow" type="Node2D" parent="Interactables/npc_barton"]
+z_index = -1
+script = ExtResource("FX_shadow")
+
+[node name="ContactShadow" type="Node2D" parent="Interactables/npc_martha"]
+z_index = -1
+script = ExtResource("FX_shadow")
+
+[node name="ContactShadow" type="Node2D" parent="Interactables/npc_toby"]
+z_index = -1
+script = ExtResource("FX_shadow")

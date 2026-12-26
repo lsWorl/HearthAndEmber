@@ -1,0 +1,87 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/night_transition.gd" id="1_trans"]
+[ext_resource type="Texture2D" path="res://assets/icons/hearth_fire.png" id="2_fire"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trans_card"]
+bg_color = Color(0.08, 0.07, 0.1, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.72, 0.52, 0.32, 1)
+anti_aliasing = false
+
+[node name="NightTransition" type="CanvasLayer"]
+process_mode = 1
+layer = 25
+visible = false
+script = ExtResource("1_trans")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.03, 0.05, 0.88)
+
+[node name="Card" type="PanelContainer" parent="Backdrop"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -195.0
+offset_right = 380.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_trans_card")
+
+[node name="Margin" type="MarginContainer" parent="Backdrop/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Backdrop/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="IconRow" type="HBoxContainer" parent="Backdrop/Card/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="FireIcon" type="TextureRect" parent="Backdrop/Card/Margin/VBox/IconRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("2_fire")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="Backdrop/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.6, 1)
+theme_override_font_sizes/font_size = 24
+text = "黄昏降临 · 暖炉武器铺已打烊"
+horizontal_alignment = 1
+
+[node name="SummaryLabel" type="Label" parent="Backdrop/Card/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 17
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ContinueBtn" type="Button" parent="Backdrop/Card/Margin/VBox"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "[Space / Enter] 切入黄昏 · 诺亚视角（街景预演）"

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "art_style_id": "detailed_pixel_art",
+  "portrait_ids": ["elina_warm","elina_tired","noah_guarded","noah_soft","barton_neutral","martha_warm","martha_calm","martha_concerned","toby_bright"],
+  "initial_truth_flags": {"knows_time_loop":false,"knows_curse_truth":false,"knows_bloodline":false},
+  "beats": [
+    {
+      "beat_id":"loop_1_shop_open","loop_index":1,"day_index":1,"stage_id":"erin_forge","map_id":"hearth_shop","protagonist_id":"erin","time_of_day":"morning","spawn_id":"erin_at_counter",
+      "dialogue_refs":[{"npc_id":"barton","dialogue_id":"barton_shop_order"},{"npc_id":"erin","dialogue_id":"erin_shop_open"}],
+      "visual_cue_ids":["erin_rubs_left_wrist","erin_scorched_blue_check_cloth"],"audio_cue_ids":["morning_hammer_rhythm","erin_off_key_hum"],
+      "action_ids":["start_forge","forge_strike"],"next_stage_id":"erin_sell"
+    },
+    {"beat_id":"loop_1_shop_sale","loop_index":1,"day_index":1,"stage_id":"erin_sell","map_id":"hearth_shop","item_id":"hearth_sword","action_ids":["sell_sword"],"expected_world_event_tags":["sword_sold_to_barton"],"next_stage_id":"erin_close"},
+    {"beat_id":"loop_1_shop_close","loop_index":1,"day_index":1,"stage_id":"erin_close","map_id":"hearth_shop","action_ids":["close_shop"],"advance_after_sec":0.75,"next_day_index":2,"next_stage_id":"noah_barton","next_map_id":"town_street","next_spawn_id":"noah_at_square"},
+    {
+      "beat_id":"loop_1_barton_loan","loop_index":1,"day_index":2,"stage_id":"noah_barton","map_id":"town_street","protagonist_id":"noah","time_of_day":"dusk","weather_id":"clear","item_id":"hearth_sword",
+      "dialogue_refs":[{"npc_id":"barton","dialogue_id":"barton_loan"}],"visual_cue_ids":["shop_shutters_closed","sword_grip_wrapped"],
+      "action_ids":["talk_barton"],"expected_world_event_tags":["sword_loaned_to_noah"],"expected_entry_ids":["note_barton_loan"],"next_stage_id":"noah_patrol"
+    },
+    {
+      "beat_id":"loop_1_graywood_patrol","loop_index":1,"day_index":2,"stage_id":"noah_patrol","map_ids":["town_street","graywood"],
+      "action_ids":["use_exit","hit_basic","take_basic_hit","harvest","enter_elite"],"exit_ids":["street_to_graywood","graywood_to_street"],
+      "required_elite_entry":{"basic_enemy_hp":0,"harvested_ids":["forest_ore","forest_herb"]},"next_stage_id":"noah_elite"
+    },
+    {"beat_id":"loop_1_elite_strike","loop_index":1,"day_index":2,"stage_id":"noah_elite","map_id":"graywood","advance_after_sec":1.2,"expected_world_event_tags":["first_death"],"next_stage_id":"noah_awakening"},
+    {
+      "beat_id":"loop_1_automatic_rewind","loop_index":1,"day_index":2,"stage_id":"noah_awakening","map_id":"graywood",
+      "visual_cue_ids":["reverse_frame_motion"],"audio_cue_ids":["reverse_ambience","morning_hammer_rhythm"],
+      "show_game_over":false,"requires_confirmation":false,"advance_after_sec":1.5,"automatic_method_id":"complete_rewind",
+      "preserved_entry_ids":["note_barton_loan"],"expected_entry_ids":["clue_first_rewind"],"expected_truth_flag_changes":{"knows_time_loop":true},
+      "next_loop_index":2,"next_day_index":1,"next_stage_id":"erin_forge","next_map_id":"hearth_shop","next_spawn_id":"erin_at_counter"
+    },
+    {
+      "beat_id":"loop_2_shop_open","loop_index":2,"day_index":1,"stage_id":"erin_forge","map_id":"hearth_shop","protagonist_id":"erin","time_of_day":"morning","spawn_id":"erin_at_counter",
+      "required_truth_flags":{"knows_time_loop":true,"knows_curse_truth":false,"knows_bloodline":false},
+      "dialogue_refs":[{"npc_id":"barton","dialogue_id":"barton_shop_order"},{"npc_id":"erin","dialogue_id":"erin_shop_open"}],
+      "visual_cue_ids":["erin_rubs_left_wrist"],"audio_cue_ids":["morning_hammer_rhythm","erin_off_key_hum"],
+      "action_ids":["start_forge","forge_strike"],"next_stage_id":"erin_sell"
+    },
+    {"beat_id":"loop_2_shop_sale","loop_index":2,"day_index":1,"stage_id":"erin_sell","map_id":"hearth_shop","item_id":"hearth_sword","action_ids":["sell_sword"],"expected_world_event_tags":["sword_sold_to_barton"],"next_stage_id":"erin_close"},
+    {"beat_id":"loop_2_shop_close","loop_index":2,"day_index":1,"stage_id":"erin_close","map_id":"hearth_shop","action_ids":["close_shop"],"advance_after_sec":0.75,"next_day_index":2,"next_stage_id":"noah_barton","next_map_id":"town_street","next_spawn_id":"noah_at_square"},
+    {
+      "beat_id":"loop_2_barton_mark","loop_index":2,"day_index":2,"stage_id":"noah_barton","map_id":"town_street","protagonist_id":"noah","time_of_day":"night","weather_id":"rain","item_id":"hearth_sword","forge_mark_id":"hearth_forge_mark",
+      "dialogue_refs":[{"npc_id":"barton","dialogue_id":"barton_loan_and_mark"}],"visual_cue_ids":["sword_grip_wrap_slips","noah_rubs_left_wrist"],
+      "action_ids":["talk_barton"],"expected_world_event_tags":["sword_loaned_to_noah","barton_mark_identified"],"expected_entry_ids":["clue_barton_mark"],"next_stage_id":"noah_toby"
+    },
+    {
+      "beat_id":"loop_2_toby_invite","loop_index":2,"day_index":2,"stage_id":"noah_toby","map_id":"town_street",
+      "dialogue_refs":[{"npc_id":"toby","dialogue_id":"toby_rain_invite"}],"visual_cue_ids":["noah_scorched_blue_check_cloth","toby_leads_noah_inside"],
+      "action_ids":["talk_toby"],"next_stage_id":"noah_meeting","next_map_id":"hearth_shop","next_spawn_id":"noah_at_shop_door"
+    },
+    {
+      "beat_id":"loop_2_pixel_cg_01","loop_index":2,"day_index":2,"stage_id":"noah_meeting","map_id":"hearth_shop","cg_id":"pixel_cg_01",
+      "visual_cue_ids":["cold_rain_at_door","warm_hearth_light","erin_offers_dry_towel","erin_leaves_extra_bread"],
+      "dialogue_refs":[{"npc_id":"erin","dialogue_id":"erin_first_meeting"}],"minimum_confirm_sec":2.0,
+      "action_ids":["finish_meeting"],"expected_world_event_tags":["first_meeting_seen"],"next_stage_id":"noah_martha"
+    },
+    {
+      "beat_id":"loop_2_martha_turn","loop_index":2,"day_index":2,"stage_id":"noah_martha","map_id":"hearth_shop","npc_id":"martha","service_method_id":"request_turn",
+      "fallback_dialogue_refs":[{"npc_id":"martha","dialogue_id":"martha_about_hearth"},{"npc_id":"martha","dialogue_id":"martha_for_quiet"}],
+      "expected_world_event_tags":["martha_turn_resolved"],"expected_entry_ids":["clue_hearth_refuge"],"next_stage_id":"noah_ai_line"
+    },
+    {"beat_id":"loop_2_martha_confirm","loop_index":2,"day_index":2,"stage_id":"noah_ai_line","map_id":"hearth_shop","action_ids":["confirm_ai_line"],"next_stage_id":"noah_hearth"},
+    {
+      "beat_id":"loop_2_hearth_rest","loop_index":2,"day_index":2,"stage_id":"noah_hearth","map_id":"hearth_shop",
+      "rest_choices":[{"rest_choice_id":"warm_by_fire","display_name":"烤火"},{"rest_choice_id":"drink_tea","display_name":"喝茶"},{"rest_choice_id":"listen_to_hammering","display_name":"听打铁声"}],
+      "action_ids":["start_hearth_rest"],"advance_after_sec":3.0,"expected_loop_fatigue":0,"expected_world_event_tags":["hearth_rest_completed"],"next_stage_id":"mvp_complete"
+    },
+    {
+      "beat_id":"loop_2_mvp_complete","loop_index":2,"day_index":2,"stage_id":"mvp_complete","map_id":"hearth_shop",
+      "lines":[{"speaker_id":"noah","portrait_id":"noah_soft","text":"火还旺着。那我再坐一会儿。"}],
+      "display_metric_ids":["day_index","loop_count","loop_fatigue"],"expected_truth_flags":{"knows_time_loop":true,"knows_curse_truth":false,"knows_bloodline":false}
+    }
+  ]
+}

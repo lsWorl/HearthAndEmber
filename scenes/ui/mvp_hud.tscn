@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://bnycf3pmpiif"]
+
+[ext_resource type="Script" uid="uid://cuvjrxudy2lce" path="res://scripts/mvp_hud.gd" id="1_hud"]
+
+[node name="MvpHud" type="CanvasLayer" unique_id=1274487288]
+process_mode = 3
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="HudRoot" type="Control" parent="." unique_id=761142040]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeftPanel" type="PanelContainer" parent="HudRoot" unique_id=1563695165]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 178.0
+offset_bottom = 78.0
+
+[node name="Margin" type="MarginContainer" parent="HudRoot/TopLeftPanel" unique_id=680296875]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="VBox" type="VBoxContainer" parent="HudRoot/TopLeftPanel/Margin" unique_id=1926856723]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="HeaderRow" type="HBoxContainer" parent="HudRoot/TopLeftPanel/Margin/VBox" unique_id=1691235546]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DayLabel" type="Label" parent="HudRoot/TopLeftPanel/Margin/VBox/HeaderRow" unique_id=1228282141]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Day 1"
+
+[node name="LoopLabel" type="Label" parent="HudRoot/TopLeftPanel/Margin/VBox/HeaderRow" unique_id=1408106805]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+
+[node name="ProfileRow" type="HBoxContainer" parent="HudRoot/TopLeftPanel/Margin/VBox" unique_id=663942003]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PortraitFrame" type="ColorRect" parent="HudRoot/TopLeftPanel/Margin/VBox/ProfileRow" unique_id=2081445113]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+color = Color(0.16, 0.13, 0.12, 1)
+
+[node name="PortraitTexture" type="TextureRect" parent="HudRoot/TopLeftPanel/Margin/VBox/ProfileRow/PortraitFrame" unique_id=1316218943]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ProfileNameLabel" type="Label" parent="HudRoot/TopLeftPanel/Margin/VBox/ProfileRow" unique_id=1547303189]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "武器铺老板艾琳"
+vertical_alignment = 1
+
+[node name="MeterContainer" type="VBoxContainer" parent="HudRoot/TopLeftPanel/Margin/VBox" unique_id=351558718]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MeterTitleLabel" type="Label" parent="HudRoot/TopLeftPanel/Margin/VBox/MeterContainer" unique_id=1898417098]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "炉火疲惫 12/100"
+
+[node name="BarTrack" type="ColorRect" parent="HudRoot/TopLeftPanel/Margin/VBox/MeterContainer" unique_id=1783297898]
+custom_minimum_size = Vector2(112, 6)
+layout_mode = 2
+size_flags_horizontal = 0
+color = Color(0.2, 0.14, 0.11, 1)
+
+[node name="ValueFill" type="ColorRect" parent="HudRoot/TopLeftPanel/Margin/VBox/MeterContainer/BarTrack" unique_id=2022447360]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 6.0
+color = Color(0.9, 0.58, 0.26, 1)
+
+[node name="FloorFill" type="ColorRect" parent="HudRoot/TopLeftPanel/Margin/VBox/MeterContainer/BarTrack" unique_id=607238178]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 6.0
+color = Color(0.97, 0.84, 0.62, 1)
+
+[node name="ResourceLabel" type="Label" parent="HudRoot/TopLeftPanel/Margin/VBox" unique_id=496261057]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "金币 10  素材 矿:3"
+
+[node name="TopRightPanel" type="PanelContainer" parent="HudRoot" unique_id=1880236928]
+layout_mode = 0
+offset_left = 338.0
+offset_top = 4.0
+offset_right = 474.0
+offset_bottom = 36.0
+
+[node name="Margin" type="MarginContainer" parent="HudRoot/TopRightPanel" unique_id=1745647939]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="VBox" type="VBoxContainer" parent="HudRoot/TopRightPanel/Margin" unique_id=620133767]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="MapNameLabel" type="Label" parent="HudRoot/TopRightPanel/Margin/VBox" unique_id=2022511519]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "暖炉武器铺"
+horizontal_alignment = 2
+
+[node name="ControlsHint" type="Label" parent="HudRoot/TopRightPanel/Margin/VBox" unique_id=1531654014]
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "WASD 移动 | E 交互 | Esc 暂停"
+horizontal_alignment = 2
+
+[node name="InteractPrompt" type="PanelContainer" parent="HudRoot" unique_id=1158978179]
+visible = false
+layout_mode = 0
+offset_left = 175.0
+offset_top = 244.0
+offset_right = 305.0
+offset_bottom = 264.0
+
+[node name="Margin" type="MarginContainer" parent="HudRoot/InteractPrompt" unique_id=1476427853]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 2
+
+[node name="InteractLabel" type="Label" parent="HudRoot/InteractPrompt/Margin" unique_id=1298956440]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "[E] 锻台"
+horizontal_alignment = 1
+
+[node name="ToastLabel" type="Label" parent="HudRoot" unique_id=1259846106]
+visible = false
+layout_mode = 0
+offset_left = 110.0
+offset_top = 224.0
+offset_right = 370.0
+offset_bottom = 240.0
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="PauseOverlay" type="ColorRect" parent="." unique_id=739249151]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.04, 0.06, 0.72)
+
+[node name="CenterBox" type="VBoxContainer" parent="PauseOverlay" unique_id=987945846]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -24.0
+offset_right = 80.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="PauseOverlay/CenterBox" unique_id=1646511237]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "已暂停"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="PauseOverlay/CenterBox" unique_id=901417634]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "按 Esc 或 Space 继续"
+horizontal_alignment = 1

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "items": [
+    {"item_id":"hearth_sword","item_type":"weapon","display_name":"无名铁剑","description":"剑刃磨得平实，握柄缠着一圈布。拿在手里很稳。","forge_mark_id":"hearth_forge_mark","attack_damage":10,"mvp_obtainable":true},
+    {"item_id":"ordinary_iron_sword","item_type":"weapon","display_name":"普通铁剑","description":"常见的短柄铁剑，握柄结实，便于随身携带。","mvp_obtainable":false},
+    {"item_id":"reinforced_iron_sword","item_type":"weapon","display_name":"强化铁剑","description":"重新锤整过的铁剑，刃口更厚，横挡时很扎实。","mvp_obtainable":false},
+    {"item_id":"iron_ore","item_type":"material","display_name":"铁矿石","description":"从灰雾森林岩缝里敲下来的矿石，可拿来打铁。","mvp_obtainable":true,"harvest":{"map_id":"graywood","node_id":"forest_ore","quantity":2,"max_uses_per_loop":1}},
+    {"item_id":"mist_herb","item_type":"material","display_name":"雾叶草","description":"长在湿地边的草叶，揉开有一点清凉的气味。","mvp_obtainable":true,"harvest":{"map_id":"graywood","node_id":"forest_herb","quantity":1,"max_uses_per_loop":1}}
+  ],
+  "mvp_forge_order": {
+    "output_item_id": "hearth_sword",
+    "materials": [{"item_id":"iron_ore","quantity":2}],
+    "strike_centers_sec": [1.0,2.2,3.4],
+    "strike_half_window_sec": 0.25,
+    "completion_sec": 3.65,
+    "quality_cap": 3,
+    "seller_id": "erin",
+    "buyer_id": "barton",
+    "borrower_id": "noah",
+    "sale_gold_base": 12,
+    "sale_gold_per_quality": 2,
+    "loan_gold_cost": 0,
+    "forge_modes": {
+      "normal":{"display_name":"普通锻造","description":"按平时的节奏打三锤。","quality_bonus":0,"curse_erosion_delta":0},
+      "forced_mana":{"display_name":"趁热加锤","description":"趁铁坯最热时用力压实。炉火疲惫会上升，旧伤也会酸一阵。","quality_bonus":1,"curse_erosion_delta":8}
+    }
+  }
+}

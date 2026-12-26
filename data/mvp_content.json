@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "asset_paths": {
+    "portraits_dir": "res://assets/portraits/",
+    "sprites_dir": "res://assets/sprites/",
+    "pixel_dir": "res://assets/pixel/",
+    "cg_dir": "res://assets/cg/",
+    "audio_dir": "res://assets/audio/"
+  },
+  "public_profiles": {
+    "erin": {
+      "character_id": "erin",
+      "display_name": "武器铺老板艾琳",
+      "short_name": "艾琳",
+      "summary": "经营着镇边暖炉武器铺的铁匠，手艺稳实，炉火常年不熄。",
+      "default_portrait_id": "elina_tired",
+      "sprite_path": "res://assets/sprites/erin_walk.png"
+    },
+    "noah": {
+      "character_id": "noah",
+      "display_name": "流浪冒险者诺亚",
+      "short_name": "诺亚",
+      "summary": "途经灰雾镇的年轻旅人，背着行囊，习惯把沿途见闻写进随身笔记。",
+      "default_portrait_id": "noah_guarded",
+      "sprite_path": "res://assets/sprites/noah_walk.png"
+    },
+    "barton": {
+      "character_id": "barton",
+      "display_name": "老佣兵巴顿",
+      "short_name": "巴顿",
+      "summary": "常在镇上接护卫活计的老手，熟悉本地铁匠的锻印。",
+      "default_portrait_id": "barton_neutral",
+      "sprite_path": "res://assets/sprites/barton_walk.png"
+    },
+    "martha": {
+      "character_id": "martha",
+      "display_name": "草药婆婆玛莎",
+      "short_name": "玛莎",
+      "summary": "住在镇里的老草药师，雨天常在暖炉边煮茶歇脚。",
+      "default_portrait_id": "martha_warm",
+      "sprite_path": "res://assets/sprites/martha_walk.png"
+    },
+    "toby": {
+      "character_id": "toby",
+      "display_name": "报童托比",
+      "short_name": "托比",
+      "summary": "在街口卖报的少年，熟知镇上每一条巷子和店铺。",
+      "default_portrait_id": "toby_bright",
+      "sprite_path": "res://assets/sprites/toby_walk.png"
+    }
+  },
+  "display_metrics": {
+    "day_index": {
+      "label": "Day",
+      "style_id": "plain"
+    },
+    "curse_erosion": {
+      "locked_label": "炉火疲惫",
+      "locked_style_id": "warm_stamina",
+      "locked_tooltip": "旧伤劳损",
+      "unlocked_label": "余烬侵蚀",
+      "unlocked_style_id": "ember_erosion",
+      "unlocked_tooltip": "深层余烬侵蚀"
+    },
+    "loop_fatigue": {
+      "locked_label": "疲惫",
+      "locked_style_id": "plain",
+      "locked_tooltip": "失眠",
+      "unlocked_label": "时间剥离感",
+      "unlocked_style_id": "plain",
+      "unlocked_tooltip": "远离人群时逐渐加重"
+    },
+    "loop_count": {
+      "unlocked_label": "周目",
+      "style_id": "plain"
+    },
+    "loop_memory_score": {
+      "unlocked_label": "记忆",
+      "style_id": "plain"
+    },
+    "shop_gold": {
+      "label": "金币",
+      "style_id": "plain"
+    },
+    "shop_materials": {
+      "label": "素材",
+      "style_id": "plain"
+    },
+    "noah_materials": {
+      "label": "随身素材",
+      "style_id": "plain"
+    }
+  },
+  "maps": {
+    "hearth_shop": {
+      "map_id": "hearth_shop",
+      "display_name": "暖炉武器铺",
+      "scene_path": "res://scenes/maps/hearth_shop.tscn",
+      "spawns": [
+        "erin_at_counter",
+        "noah_at_shop_door"
+      ],
+      "interactables": [
+        {
+          "interact_id": "forge_anvil",
+          "display_label": "锻台"
+        },
+        {
+          "interact_id": "shop_counter",
+          "display_label": "柜台"
+        },
+        {
+          "interact_id": "weapon_rack",
+          "display_label": "武器展示架"
+        },
+        {
+          "interact_id": "shop_door_latch",
+          "display_label": "门闩"
+        },
+        {
+          "interact_id": "hearth_bench",
+          "display_label": "炉边长凳"
+        },
+        {
+          "interact_id": "inspect_hearth_fire",
+          "display_label": "炉火"
+        },
+        {
+          "interact_id": "inspect_blue_check_hammer",
+          "display_label": "围裙暗袋"
+        },
+        {
+          "interact_id": "inspect_old_smith_photo",
+          "display_label": "旧铁匠照片"
+        },
+        {
+          "interact_id": "inspect_counter_bread",
+          "display_label": "柜角的凉面包"
+        },
+        {
+          "interact_id": "npc_martha",
+          "display_label": "草药婆婆玛莎"
+        }
+      ]
+    },
+    "town_street": {
+      "map_id": "town_street",
+      "display_name": "灰雾镇街道",
+      "scene_path": "res://scenes/maps/town_street.tscn",
+      "spawns": [
+        "noah_at_square",
+        "noah_at_street_gate"
+      ],
+      "interactables": [
+        {
+          "interact_id": "npc_barton",
+          "display_label": "老佣兵巴顿"
+        },
+        {
+          "interact_id": "npc_martha",
+          "display_label": "草药婆婆玛莎"
+        },
+        {
+          "interact_id": "npc_toby",
+          "display_label": "报童托比"
+        },
+        {
+          "interact_id": "shop_entrance",
+          "display_label": "暖炉武器铺门口"
+        },
+        {
+          "interact_id": "street_to_graywood",
+          "display_label": "前往灰雾森林"
+        }
+      ]
+    },
+    "graywood": {
+      "map_id": "graywood",
+      "display_name": "灰雾森林",
+      "scene_path": "res://scenes/maps/graywood.tscn",
+      "spawns": [
+        "noah_at_forest_gate"
+      ],
+      "interactables": [
+        {
+          "interact_id": "graywood_to_street",
+          "display_label": "返回镇上街道"
+        },
+        {
+          "interact_id": "forest_ore",
+          "display_label": "铁矿脉"
+        },
+        {
+          "interact_id": "forest_herb",
+          "display_label": "雾叶草丛"
+        },
+        {
+          "interact_id": "elite_gate",
+          "display_label": "森林深处"
+        }
+      ]
+    }
+  },
+  "notebook_entries": {
+    "note_barton_loan": {
+      "entry_id": "note_barton_loan",
+      "requires_time_loop_truth": false,
+      "counts_toward_memory_score": false,
+      "text": "巴顿借给我一把剑，说回来再还。"
+    },
+    "clue_first_rewind": {
+      "entry_id": "clue_first_rewind",
+      "requires_time_loop_truth": true,
+      "counts_toward_memory_score": true,
+      "text": "眼前的一切倒退回了清晨，锤声和街景又从头开始。"
+    },
+    "clue_barton_mark": {
+      "entry_id": "clue_barton_mark",
+      "requires_time_loop_truth": true,
+      "counts_toward_memory_score": true,
+      "text": "巴顿认出了暖炉武器铺的锻印。"
+    },
+    "clue_hearth_refuge": {
+      "entry_id": "clue_hearth_refuge",
+      "requires_time_loop_truth": true,
+      "counts_toward_memory_score": true,
+      "text": "玛莎说炉边有空位，可以喝口热茶再走。"
+    }
+  },
+  "cg_assets": {
+    "pixel_cg_01": {
+      "cg_id": "pixel_cg_01",
+      "path": "res://assets/cg/pixel_cg_01.png",
+      "caption": "雨夜推门，炉光正暖。"
+    }
+  }
+}

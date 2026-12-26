@@ -1,0 +1,1192 @@
+{
+  "schema_version": 1,
+  "calendar": [
+    {
+      "day_index": 1,
+      "periods": {
+        "morning": {
+          "weather_id": "clear",
+          "environment_id": "sunlit_valley",
+          "display_name": "晴"
+        },
+        "dusk": {
+          "weather_id": "clear",
+          "environment_id": "amber_street",
+          "display_name": "晴"
+        },
+        "night": {
+          "weather_id": "clear",
+          "environment_id": "clear_night",
+          "display_name": "晴"
+        }
+      }
+    },
+    {
+      "day_index": 2,
+      "periods": {
+        "morning": {
+          "weather_id": "clear",
+          "environment_id": "sunlit_valley",
+          "display_name": "晴"
+        },
+        "dusk": {
+          "weather_id": "clear",
+          "environment_id": "amber_street",
+          "display_name": "晴"
+        },
+        "night": {
+          "weather_id": "clear",
+          "environment_id": "clear_night",
+          "display_name": "晴"
+        }
+      }
+    },
+    {
+      "day_index": 3,
+      "periods": {
+        "morning": {
+          "weather_id": "clear",
+          "environment_id": "sunlit_valley",
+          "display_name": "晴"
+        },
+        "dusk": {
+          "weather_id": "rain",
+          "environment_id": "storm_front",
+          "display_name": "暴雨"
+        },
+        "night": {
+          "weather_id": "rain",
+          "environment_id": "south_gate_rain",
+          "display_name": "暴雨"
+        }
+      }
+    },
+    {
+      "day_index": 4,
+      "periods": {
+        "morning": {
+          "weather_id": "dense_fog",
+          "environment_id": "fog_bank",
+          "display_name": "浓雾"
+        },
+        "dusk": {
+          "weather_id": "dense_fog",
+          "environment_id": "fog_bank",
+          "display_name": "浓雾"
+        },
+        "night": {
+          "weather_id": "dense_fog",
+          "environment_id": "fog_bank",
+          "display_name": "浓雾"
+        }
+      }
+    },
+    {
+      "day_index": 5,
+      "periods": {
+        "morning": {
+          "weather_id": "cold_cloud",
+          "environment_id": "cold_cloud",
+          "display_name": "冷月多云"
+        },
+        "dusk": {
+          "weather_id": "cold_cloud",
+          "environment_id": "cold_cloud",
+          "display_name": "冷月多云"
+        },
+        "night": {
+          "weather_id": "cold_cloud",
+          "environment_id": "cold_moon",
+          "display_name": "冷月多云"
+        }
+      }
+    },
+    {
+      "day_index": 6,
+      "periods": {
+        "morning": {
+          "weather_id": "storm_cloud",
+          "environment_id": "low_cloud",
+          "display_name": "暗云闷热"
+        },
+        "dusk": {
+          "weather_id": "storm_cloud",
+          "environment_id": "low_cloud",
+          "display_name": "暗云闷热"
+        },
+        "night": {
+          "weather_id": "storm_cloud",
+          "environment_id": "low_cloud",
+          "display_name": "暗云闷热"
+        }
+      }
+    },
+    {
+      "day_index": 7,
+      "periods": {
+        "morning": {
+          "weather_id": "storm_cloud",
+          "environment_id": "low_cloud",
+          "display_name": "暗云"
+        },
+        "dusk": {
+          "weather_id": "storm_cloud",
+          "environment_id": "low_cloud",
+          "display_name": "暗云"
+        },
+        "night": {
+          "weather_id": "red_mist",
+          "environment_id": "red_mist_night",
+          "display_name": "红雾"
+        }
+      }
+    }
+  ],
+  "presentation_rules": {
+    "cover_before_mount": true,
+    "transition_line_min_read_sec": 2
+  },
+  "transitions": [
+    {
+      "transition_id": "act1_map_bridge",
+      "fade_style_id": "fade",
+      "fade": {
+        "fade_out_sec": 0.32,
+        "hold_sec": 0.14,
+        "fade_in_sec": 0.48,
+        "hold_until": "destination_map_ready"
+      }
+    }
+  ],
+  "economy": {
+    "ore_price_before_clear": 6,
+    "ore_price_after_clear": 3,
+    "restock_ore_count": 2,
+    "camp_sword_price": 4,
+    "noah_start_gold": 8
+  },
+  "boss": {
+    "max_hp": 100,
+    "phase_two_hp": 40,
+    "slam_windup_sec": 0.82,
+    "lunge_windup_sec": 0.62,
+    "recovery_sec": 1.15,
+    "slam_damage": 9,
+    "lunge_damage": 7,
+    "sacrifice_sec": 2.4,
+    "retry_spawn_id": "noah_at_boss_trail"
+  },
+  "beats": [
+    {
+      "beat_id": "act1_north_walk",
+      "stage_id": "act1_arrival",
+      "loop_index": 1,
+      "day_index": 1,
+      "time_of_day": "morning",
+      "protagonist_id": "noah",
+      "map_id": "hunter_camp",
+      "spawn_id": "noah_north_walk",
+      "trigger_id": "camp_notice",
+      "objective": "到北口路牌确认营地方向。",
+      "planning_budget_sec": 75,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "这条栈道比地图上窄多了。往下走，就是猎人的营地。"
+        }
+      ],
+      "entry_lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "风从两块木板中间钻上来。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "forest_wind",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": []
+    },
+    {
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "beat_id": "act1_unpack_shop",
+      "stage_id": "act1_inventory",
+      "loop_index": 1,
+      "day_index": 1,
+      "time_of_day": "dusk",
+      "protagonist_id": "erin",
+      "map_id": "hearth_shop",
+      "spawn_id": "erin_at_counter",
+      "trigger_id": "weapon_rack",
+      "objective": "查点架下三块铁矿，给明早的急单留料。",
+      "planning_budget_sec": 80,
+      "entry_lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "街上最后一辆货车正在卸货。"
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "三块，还够打一把剑。明早来取的那位，总爱先掂分量。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "door_chime",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": []
+    },
+    {
+      "beat_id": "act1_first_supplies",
+      "stage_id": "act1_open_shop",
+      "loop_index": 1,
+      "day_index": 1,
+      "time_of_day": "dusk",
+      "protagonist_id": "erin",
+      "map_id": "hearth_shop",
+      "spawn_id": "erin_at_counter",
+      "trigger_id": "shop_door_latch",
+      "objective": "清点存货，在门闩处打烊。",
+      "planning_budget_sec": 100,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "炉膛里再留一点火种，明早省些柴。"
+        }
+      ],
+      "entry_lines": [],
+      "entry_sequence": {
+        "sound_cues": []
+      },
+      "sound_cues": [
+        {
+          "cue_id": "wood_latch",
+          "at_sec": 0
+        }
+      ]
+    },
+    {
+      "beat_id": "act1_forge_sword",
+      "stage_id": "erin_forge",
+      "loop_index": 1,
+      "day_index": 2,
+      "time_of_day": "morning",
+      "protagonist_id": "erin",
+      "map_id": "hearth_shop",
+      "spawn_id": "erin_at_counter",
+      "trigger_id": "forge_anvil",
+      "objective": "到铁砧前完成巴顿委托的无名铁剑。",
+      "planning_budget_sec": 180,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [],
+      "entry_lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "昨夜埋在灰下的火种还红着。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "hearth_crackle_near",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": []
+    },
+    {
+      "beat_id": "act1_sell_sword",
+      "stage_id": "erin_sell",
+      "loop_index": 1,
+      "day_index": 2,
+      "time_of_day": "morning",
+      "protagonist_id": "erin",
+      "map_id": "hearth_shop",
+      "spawn_id": "erin_at_counter",
+      "trigger_id": "shop_counter",
+      "objective": "到柜台将无名铁剑交给巴顿。",
+      "planning_budget_sec": 45,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "握柄还温着。试试松紧，不合手我再缠一圈。"
+        },
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "刚好。南面换岗，今晚总算有人不用拿木棍巡路。"
+        }
+      ],
+      "entry_lines": [],
+      "entry_sequence": {
+        "sound_cues": []
+      },
+      "sound_cues": [
+        {
+          "cue_id": "sword_on_counter",
+          "at_sec": 0
+        }
+      ]
+    },
+    {
+      "beat_id": "act1_barton_delivery",
+      "stage_id": "act1_sword_delivery",
+      "loop_index": 1,
+      "day_index": 2,
+      "time_of_day": "dusk",
+      "protagonist_id": "noah",
+      "map_id": "hunter_camp",
+      "spawn_id": "noah_camp_center",
+      "trigger_id": "camp_barton",
+      "objective": "在营火旁向巴顿买下剑。",
+      "planning_budget_sec": 90,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "镇里刚打的，四枚。省下的拿去换干袜子。"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "这柄握起来居然正好。钱你收着。"
+        }
+      ],
+      "entry_lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "栈道风停了，底下传来靴子踏过碎石的声音。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "boots_on_stone",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": [
+        {
+          "cue_id": "coins_on_wood",
+          "at_sec": 0
+        }
+      ]
+    },
+    {
+      "beat_id": "act1_market_storm",
+      "stage_id": "act1_market_rain",
+      "loop_index": 1,
+      "day_index": 3,
+      "time_of_day": "dusk",
+      "protagonist_id": "erin",
+      "map_id": "town_street",
+      "spawn_id": "noah_at_square",
+      "trigger_id": "npc_toby",
+      "objective": "找托比，把露天的报纸搬到檐下。",
+      "planning_budget_sec": 110,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "toby",
+          "portrait_id": "toby_bright",
+          "text": "先搬最底下那摞，纸一湿就得从头抄。"
+        },
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "捧稳。南门那头已经听得见雷了。"
+        }
+      ],
+      "entry_lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "天还亮着，雨已经打进棚里。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "first_eave_drip",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": [
+        {
+          "cue_id": "newspaper_fold",
+          "at_sec": 0
+        }
+      ]
+    },
+    {
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "beat_id": "act1_lamp_in_rain",
+      "stage_id": "act1_store_lamp",
+      "loop_index": 1,
+      "day_index": 3,
+      "time_of_day": "night",
+      "protagonist_id": "erin",
+      "map_id": "hearth_shop",
+      "spawn_id": "erin_at_counter",
+      "trigger_id": "shop_door_latch",
+      "objective": "收住渗雨的门扇，留一盏窗灯给晚归的人。",
+      "planning_budget_sec": 75,
+      "entry_lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "一道雷沿南墙滚过去。雨水从门槛下钻进来。"
+        }
+      ],
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "窗灯不吹了。门外还在赶路的人，总得看见一点亮。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "rain_on_shutter",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": [
+        {
+          "cue_id": "shutter_slide",
+          "at_sec": 0
+        }
+      ]
+    },
+    {
+      "beat_id": "act1_cart_wedge",
+      "stage_id": "act1_rain_aid",
+      "loop_index": 1,
+      "day_index": 3,
+      "time_of_day": "night",
+      "protagonist_id": "noah",
+      "map_id": "hunter_camp",
+      "spawn_id": "noah_south_gate",
+      "trigger_id": "aid_cart",
+      "objective": "到南门外检查被水沟卡住的药车。",
+      "planning_budget_sec": 100,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "martha",
+          "portrait_id": "martha_calm",
+          "text": "后轮陷进去了。先拿块木头顶住，别用手垫。"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "我去取那截枕木。"
+        }
+      ],
+      "entry_lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "一道雷从南墙另一头滚过来。门洞的灯只照得到车辙。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "puddle_steps",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": []
+    },
+    {
+      "beat_id": "act1_cart_push",
+      "stage_id": "act1_rain_aid_push",
+      "loop_index": 1,
+      "day_index": 3,
+      "time_of_day": "night",
+      "protagonist_id": "noah",
+      "map_id": "hunter_camp",
+      "spawn_id": "noah_south_gate",
+      "trigger_id": "aid_wedge",
+      "objective": "取枕木垫稳车轮，帮玛莎把车挪出水沟。",
+      "planning_budget_sec": 55,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "垫住了。你扶车把，我推。"
+        },
+        {
+          "speaker_id": "martha",
+          "portrait_id": "martha_calm",
+          "text": "够了。衣服湿成这样，去外哨塔避一宿。"
+        }
+      ],
+      "entry_lines": [],
+      "entry_sequence": {
+        "sound_cues": []
+      },
+      "sound_cues": [
+        {
+          "cue_id": "boots_on_stone",
+          "at_sec": 0
+        }
+      ]
+    },
+    {
+      "beat_id": "act1_tower_sleep",
+      "stage_id": "act1_tower_sleep",
+      "loop_index": 1,
+      "day_index": 3,
+      "time_of_day": "night",
+      "protagonist_id": "noah",
+      "map_id": "hunter_camp",
+      "spawn_id": "noah_south_gate",
+      "trigger_id": "camp_watchtower",
+      "objective": "沿外侧栈道去哨塔歇一晚。",
+      "planning_budget_sec": 70,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "门内还有人没熄灯。隔着三百来米，灯也只剩针尖大。"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "靴子摆在门边，明早还有路要走。"
+        }
+      ],
+      "entry_lines": [],
+      "entry_sequence": {
+        "sound_cues": []
+      },
+      "sound_cues": []
+    },
+    {
+      "beat_id": "act1_route_shortage",
+      "stage_id": "act1_shortage",
+      "loop_index": 1,
+      "day_index": 4,
+      "time_of_day": "morning",
+      "protagonist_id": "erin",
+      "map_id": "town_street",
+      "spawn_id": "noah_at_square",
+      "trigger_id": "npc_barton",
+      "objective": "到街口问巴顿铁矿何时到。",
+      "planning_budget_sec": 80,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "东段封住了。没人肯让车进这片雾。"
+        },
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "一块铁矿涨到六枚了。先接用料少的活。"
+        }
+      ],
+      "entry_lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "雨住了，车轮声也没回来。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "town_dusk_room_tone",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": []
+    },
+    {
+      "beat_id": "act1_clear_trade_route",
+      "stage_id": "act1_clear_route",
+      "loop_index": 1,
+      "day_index": 4,
+      "time_of_day": "dusk",
+      "protagonist_id": "noah",
+      "map_id": "graywood",
+      "spawn_id": "noah_at_forest_gate",
+      "trigger_id": "elite_gate",
+      "objective": "清掉古林魔物，再到东侧路口挂起通行标。矿草可选采。",
+      "planning_budget_sec": 240,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "路清了。把这根布标系高些，明早赶车的人看得见。"
+        }
+      ],
+      "entry_lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "半车石子洒在路上，拖痕却到了林子里。"
+        }
+      ],
+      "on_complete_world_event": "trade_route_cleared",
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "stone_to_leaf_steps",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": []
+    },
+    {
+      "beat_id": "act1_discounted_ore",
+      "stage_id": "act1_restock",
+      "loop_index": 1,
+      "day_index": 5,
+      "time_of_day": "morning",
+      "protagonist_id": "erin",
+      "map_id": "town_street",
+      "spawn_id": "noah_at_square",
+      "trigger_id": "npc_barton",
+      "objective": "在街口按新价进两块铁矿（共 6 枚）。",
+      "planning_budget_sec": 70,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "东段昨晚通了。今早第一车铁矿，一块三枚。"
+        },
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "拿两块。给我留那包没被雨泡过的。"
+        }
+      ],
+      "entry_lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "有人把车辙里的积水扫到石沟里。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "boots_on_stone",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": [
+        {
+          "cue_id": "coins_on_wood",
+          "at_sec": 0
+        }
+      ]
+    },
+    {
+      "beat_id": "act1_repair_orders",
+      "stage_id": "act1_repairs",
+      "loop_index": 1,
+      "day_index": 5,
+      "time_of_day": "dusk",
+      "protagonist_id": "erin",
+      "map_id": "hearth_shop",
+      "spawn_id": "erin_at_counter",
+      "trigger_id": "forge_anvil",
+      "objective": "用一块补进的铁矿修好镇民送来的车轴。",
+      "planning_budget_sec": 100,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "这一截重新打实，车下陡坡时就不会再偏。"
+        }
+      ],
+      "entry_lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "车轴上还留着东段新泥。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "hearth_crackle_near",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": [
+        {
+          "cue_id": "sfx_forge_perfect",
+          "at_sec": 0
+        }
+      ]
+    },
+    {
+      "beat_id": "act1_ancient_forge",
+      "stage_id": "act1_ruin",
+      "loop_index": 1,
+      "day_index": 5,
+      "time_of_day": "night",
+      "protagonist_id": "noah",
+      "map_id": "graywood",
+      "spawn_id": "noah_at_forest_gate",
+      "trigger_id": "act1_old_furnace",
+      "objective": "沿东路找到古炉，在石墩处查验留下的风口。",
+      "planning_budget_sec": 140,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "外头的石头都湿了，这层灰摸起来却是干的。"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "墙边有条缝。哪天风大，可以往里面躲。"
+        }
+      ],
+      "entry_lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "冷月在云缝里露出半边。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "forest_wind_recedes",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": []
+    },
+    {
+      "beat_id": "act1_gate_reinforcement",
+      "stage_id": "act1_ramparts",
+      "loop_index": 1,
+      "day_index": 6,
+      "time_of_day": "dusk",
+      "protagonist_id": "erin",
+      "map_id": "town_street",
+      "spawn_id": "noah_at_square",
+      "trigger_id": "shop_entrance",
+      "objective": "用一块库存铁矿做楔片，从门边交给守门人加固门闩。",
+      "planning_budget_sec": 100,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "钉短的那块朝下。门被顶住时，里面的人还能把它拔开。"
+        },
+        {
+          "speaker_id": "toby",
+          "portrait_id": "toby_bright",
+          "text": "那我记下来，贴在门背后。"
+        }
+      ],
+      "entry_lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "半天没吹进来一丝凉风。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": []
+      },
+      "sound_cues": [
+        {
+          "cue_id": "wood_latch",
+          "at_sec": 0
+        }
+      ]
+    },
+    {
+      "beat_id": "act1_sanctuary",
+      "stage_id": "act1_sanctuary",
+      "loop_index": 1,
+      "day_index": 6,
+      "time_of_day": "night",
+      "protagonist_id": "noah",
+      "map_id": "graywood",
+      "spawn_id": "noah_at_forest_gate",
+      "trigger_id": "act1_shelter_passage",
+      "objective": "走古炉背面的风口，确认能避风的石室。",
+      "planning_budget_sec": 140,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "能过一个人。巴顿，回去时走这条，比顺着车道稳。"
+        },
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "我记着。你也别逞强。"
+        }
+      ],
+      "entry_lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "云压到了山脊，树叶一片都没动。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "forest_wind",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": []
+    },
+    {
+      "beat_id": "act1_festival_alarm",
+      "stage_id": "act1_gate_alarm",
+      "loop_index": 1,
+      "day_index": 7,
+      "time_of_day": "night",
+      "protagonist_id": "erin",
+      "map_id": "town_street",
+      "spawn_id": "noah_at_square",
+      "trigger_id": "npc_toby",
+      "objective": "去报摊找托比，帮镇民撤进门内。",
+      "planning_budget_sec": 100,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [
+        {
+          "speaker_id": "toby",
+          "portrait_id": "toby_bright",
+          "text": "灯绳还剩一截没收。门外的雾怎么是红的？"
+        },
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "灯别管了。沿墙走，把摊后的人也叫回来。"
+        }
+      ],
+      "entry_lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "街上的灯刚点齐，远处就断了一串亮。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "newspaper_fold",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": []
+    },
+    {
+      "beat_id": "act1_mist_tide_lord",
+      "stage_id": "act1_boss",
+      "loop_index": 1,
+      "day_index": 7,
+      "time_of_day": "night",
+      "protagonist_id": "noah",
+      "map_id": "graywood",
+      "spawn_id": "noah_at_forest_gate",
+      "trigger_id": "",
+      "objective": "迎战雾潮领主。红框亮起时离开攻击范围；招式落空后反击。",
+      "planning_budget_sec": 180,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [],
+      "entry_lines": [
+        {
+          "speaker_id": "barton",
+          "portrait_id": "barton_neutral",
+          "text": "灯往后退了。别跟雾硬挤，等它砸空再近身。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "beast_heavy_step",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": []
+    },
+    {
+      "beat_id": "act1_blade_break",
+      "stage_id": "act1_sacrifice",
+      "loop_index": 1,
+      "day_index": 7,
+      "time_of_day": "night",
+      "protagonist_id": "noah",
+      "map_id": "graywood",
+      "spawn_id": "noah_at_forest_gate",
+      "trigger_id": "",
+      "objective": "巴顿在碎石上滑倒。",
+      "planning_budget_sec": 2.4,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [],
+      "entry_lines": [],
+      "timeline": [
+        {
+          "at_sec": 0,
+          "text": "碎石滑开。巴顿倒在坡下。"
+        },
+        {
+          "at_sec": 0.7,
+          "text": "诺亚｜低头！"
+        },
+        {
+          "at_sec": 1.55,
+          "text": "一道白痕从剑脊裂到手边。",
+          "cue_id": "beast_impact"
+        },
+        {
+          "at_sec": 2,
+          "text": "我数不到下一口气。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": []
+      },
+      "sound_cues": []
+    },
+    {
+      "beat_id": "act1_four_beats",
+      "stage_id": "noah_awakening",
+      "loop_index": 1,
+      "day_index": 7,
+      "time_of_day": "night",
+      "protagonist_id": "noah",
+      "map_id": "graywood",
+      "spawn_id": "noah_at_forest_gate",
+      "trigger_id": "",
+      "objective": "",
+      "planning_budget_sec": 1.5,
+      "transition_ids": [
+        "act1_map_bridge"
+      ],
+      "lines": [],
+      "entry_lines": [],
+      "first_death_fragments": [
+        {
+          "start_sec": 0,
+          "end_sec": 0.3,
+          "text": "眼前沉了下去。"
+        },
+        {
+          "start_sec": 0.3,
+          "end_sec": 0.8,
+          "text": "叮。叮当。"
+        },
+        {
+          "start_sec": 0.8,
+          "end_sec": 1.1,
+          "text": "有一点火光。"
+        },
+        {
+          "start_sec": 1.1,
+          "end_sec": 1.5,
+          "text": "叶子飞回了枝头。"
+        }
+      ],
+      "entry_sequence": {
+        "sound_cues": []
+      },
+      "sound_cues": []
+    },
+    {
+      "beat_id": "act1_north_walk_reprise",
+      "stage_id": "act1_epilogue",
+      "loop_index": 2,
+      "day_index": 1,
+      "time_of_day": "morning",
+      "protagonist_id": "noah",
+      "map_id": "hunter_camp",
+      "spawn_id": "noah_north_walk",
+      "trigger_id": "camp_notice",
+      "objective": "再走到北口路牌前。",
+      "planning_budget_sec": 65,
+      "transition_ids": [
+        "forest_to_day_one"
+      ],
+      "lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "这块牌子……连裂缝都在同一个地方。"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "那声铁响不是风。"
+        }
+      ],
+      "entry_lines": [
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "手是好的。笔记还在，最后一行却只有半句。"
+        },
+        {
+          "speaker_id": "noah",
+          "portrait_id": "noah_guarded",
+          "text": "这条路……我刚刚走过吗？"
+        }
+      ],
+      "end_card": {
+        "title": "未曾交汇的七日",
+        "subtitle": "第一幕 完",
+        "fade_in_sec": 1.1
+      },
+      "entry_sequence": {
+        "sound_cues": [
+          {
+            "cue_id": "paper_rustle",
+            "at_sec": 0
+          }
+        ]
+      },
+      "sound_cues": []
+    }
+  ],
+  "inspectables": [
+    {
+      "inspectable_id": "inspect_blue_check_hammer",
+      "map_id": "hearth_shop",
+      "display_name": "围裙暗袋",
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_tired",
+          "text": "蓝格边又露出来了。先塞好，免得蹭上炭灰。"
+        }
+      ]
+    },
+    {
+      "inspectable_id": "inspect_hearth_fire",
+      "map_id": "hearth_shop",
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "别添太满，留一点空隙给风。"
+        }
+      ]
+    },
+    {
+      "inspectable_id": "inspect_counter_bread",
+      "map_id": "hearth_shop",
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "又多烤了一块。先用布盖好，免得吹干。"
+        }
+      ]
+    },
+    {
+      "inspectable_id": "inspect_old_smith_photo",
+      "map_id": "hearth_shop",
+      "lines": [
+        {
+          "speaker_id": "erin",
+          "portrait_id": "elina_warm",
+          "text": "照片又歪了。师傅那会儿连钉子都舍不得换。"
+        }
+      ]
+    }
+  ]
+}

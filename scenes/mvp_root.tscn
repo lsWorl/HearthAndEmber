@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/mvp_root.gd" id="1_root"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ShopHUD.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/shop/ForgeMinigame.tscn" id="3_forge"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TitleScreen.tscn" id="4_title"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseOverlay.tscn" id="5_pause"]
+[ext_resource type="Script" path="res://scenes/components/CameraShake.gd" id="6_shake"]
+
+[node name="MvpRoot" type="Node2D"]
+process_mode = 3
+texture_filter = 1
+y_sort_enabled = true
+script = ExtResource("1_root")
+
+[node name="MapContainer" type="Node2D" parent="."]
+process_mode = 1
+texture_filter = 1
+y_sort_enabled = true
+
+[node name="ActorLayer" type="Node2D" parent="."]
+process_mode = 1
+texture_filter = 1
+y_sort_enabled = true
+
+[node name="PixelCamera" type="Camera2D" parent="."]
+position = Vector2(240, 135)
+zoom = Vector2(4, 4)
+position_smoothing_enabled = false
+
+[node name="CameraShake" type="Node" parent="PixelCamera"]
+script = ExtResource("6_shake")
+
+[node name="ShopHUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="ForgeMinigame" parent="." instance=ExtResource("3_forge")]
+
+[node name="TitleScreen" parent="." instance=ExtResource("4_title")]
+
+[node name="PauseOverlay" parent="." instance=ExtResource("5_pause")]

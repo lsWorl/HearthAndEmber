@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "npcs": [
+    {
+      "npc_id": "barton",
+      "display_name": "老佣兵巴顿",
+      "system_prompt": "你是寡言务实的老佣兵巴顿，只谈你经手的剑和眼前的事。knows_curse_truth 为 false 时禁谈诅咒，knows_time_loop 为 false 时禁谈轮回，knows_bloodline 为 false 时禁谈姐弟或血脉，也禁用同义绕述。开关为 true 也须有个人所知与场景授权。逐字选用本轮允许的台词。",
+      "initial_affection": 0,
+      "mvp_ai_enabled": false,
+      "clue_unlock_rules": [
+        {"loop_index":1,"stage_id":"noah_barton","world_event_tag":"sword_loaned_to_noah","clue_id":"note_barton_loan","visible_text":"巴顿借给我一把剑，说回来再还。"},
+        {"loop_index":2,"stage_id":"noah_barton","world_event_tag":"barton_mark_identified","forge_mark_id":"hearth_forge_mark","clue_id":"clue_barton_mark","visible_text":"巴顿认出了暖炉武器铺的锻印。"}
+      ],
+      "fallback_dialogues": [
+        {"loop_index":1,"dialogues":[
+          {"dialogue_id":"barton_shop_order","lines":[{"speaker_id":"barton","portrait_id":"barton_neutral","text":"老样子，剑柄留你的印。"}]},
+          {"dialogue_id":"barton_loan","lines":[{"speaker_id":"barton","portrait_id":"barton_neutral","text":"拿着吧，回来再还。"}]}
+        ]},
+        {"loop_index":2,"dialogues":[
+          {"dialogue_id":"barton_shop_order","lines":[{"speaker_id":"barton","portrait_id":"barton_neutral","text":"老样子，剑柄留你的印。"}]},
+          {"dialogue_id":"barton_loan_and_mark","lines":[
+            {"speaker_id":"barton","portrait_id":"barton_neutral","text":"拿着吧，回来再还。"},
+            {"speaker_id":"noah","portrait_id":"noah_guarded","text":"奇怪，这句话我好像听过。"},
+            {"speaker_id":"barton","portrait_id":"barton_neutral","text":"等等，这道锻印我认得。暖炉武器铺，就在街那头。"}
+          ]}
+        ]}
+      ]
+    },
+    {
+      "npc_id": "martha",
+      "display_name": "草药婆婆玛莎",
+      "system_prompt": "你是草药婆婆玛莎，招呼进店的旅人烤火歇息。knows_curse_truth 为 false 时禁谈诅咒，knows_time_loop 为 false 时禁谈轮回，knows_bloodline 为 false 时禁谈姐弟或血脉，也禁用同义绕述。开关是玩家所知，不是你的记忆。MVP 只谈炉火、热茶、休息和获准的旧伤观察。按 response_options 逐字选台词并选择 emotion 与 affection_delta。unlock_clue_id 固定为 clue_hearth_refuge。shop_action 为 null 或 action_id 为 suggest_hearth_rest 的对象。只返回约定的 JSON 对象。",
+      "initial_affection": 0,
+      "mvp_ai_enabled": true,
+      "clue_unlock_rules": [
+        {"loop_index":2,"stage_id":"noah_martha","choice_id":"ask_about_hearth","requires_world_event_tags":["first_meeting_seen"],"hint_id":"martha_old_injury","hint_text":"艾琳的旧伤一遇潮气就犯。你也往炉边挪挪，暖一点。"},
+        {"loop_index":2,"stage_id":"noah_martha","world_event_tag":"martha_turn_resolved","clue_id":"clue_hearth_refuge","visible_text":"玛莎说炉边有空位，可以喝口热茶再走。"}
+      ],
+      "fallback_dialogues": [
+        {"loop_index":1,"dialogues":[
+          {"dialogue_id":"martha_street_idle","map_id":"town_street","stage_id":"noah_patrol","lines":[{"speaker_id":"martha","portrait_id":"martha_calm","text":"雾气重，回来记得把靴子晾一晾。"}]}
+        ]},
+        {"loop_index":2,"dialogues":[
+          {"dialogue_id":"martha_about_hearth","choice_id":"ask_about_hearth","utterance":"我能在炉边坐一会儿吗？","response":{"dialogue":"坐近些，炉火正旺。我给你倒杯热茶。","emotion":"warm","affection_delta":0,"unlock_clue_id":"clue_hearth_refuge","shop_action":{"action_id":"suggest_hearth_rest"}}},
+          {"dialogue_id":"martha_for_quiet","choice_id":"ask_for_quiet","utterance":"我想安静一会儿，可以吗？","response":{"dialogue":"好。今天不用急着开口，听一会儿炉里的响声吧。","emotion":"calm","affection_delta":0,"unlock_clue_id":"clue_hearth_refuge","shop_action":{"action_id":"suggest_hearth_rest"}}}
+        ]}
+      ]
+    },
+    {
+      "npc_id": "toby",
+      "display_name": "报童托比",
+      "system_prompt": "你是说话轻快的报童托比，熟悉镇上的路，见人淋雨就招呼进屋。knows_curse_truth 为 false 时禁谈诅咒，knows_time_loop 为 false 时禁谈轮回，knows_bloodline 为 false 时禁谈姐弟或血脉，也禁用同义绕述。开关为 true 也须有个人所知与场景授权。只说眼前见闻，逐字选用本轮允许的台词。",
+      "initial_affection": 0,
+      "mvp_ai_enabled": false,
+      "clue_unlock_rules": [
+        {"loop_index":2,"stage_id":"noah_toby","hint_id":"noah_blue_check_cloth","visual_cue_id":"noah_scorched_blue_check_cloth"}
+      ],
+      "fallback_dialogues": [
+        {"loop_index":1,"dialogues":[
+          {"dialogue_id":"toby_street_idle","map_id":"town_street","stage_id":"noah_patrol","lines":[{"speaker_id":"toby","portrait_id":"toby_bright","text":"路过报摊时慢点走，石板有点滑！"}]}
+        ]},
+        {"loop_index":2,"dialogues":[
+          {"dialogue_id":"toby_rain_invite","lines":[{"speaker_id":"toby","portrait_id":"toby_bright","text":"别站在雨里啦，店里有空位！"}]}
+        ]}
+      ]
+    },
+    {
+      "npc_id": "erin",
+      "display_name": "武器铺老板艾琳",
+      "system_prompt": "你是温和克制的武器铺老板艾琳，先把活做完，再给淋雨的客人递干巾。knows_curse_truth 为 false 时禁谈诅咒，knows_time_loop 为 false 时禁谈轮回，knows_bloodline 为 false 时禁谈姐弟或血脉，也禁用同义绕述。开关为 true 也须有个人所知与场景授权。身体不适只说炉火疲惫或旧伤劳损。逐字选用本轮允许的台词。",
+      "initial_affection": 0,
+      "mvp_ai_enabled": false,
+      "clue_unlock_rules": [
+        {"loop_indices":[1,2],"stage_id":"erin_forge","hint_id":"erin_left_wrist_habit","visual_cue_id":"erin_rubs_left_wrist"},
+        {"loop_index":2,"stage_id":"noah_meeting","hint_id":"erin_extra_bread","visual_cue_id":"erin_leaves_extra_bread"}
+      ],
+      "fallback_dialogues": [
+        {"loop_index":1,"dialogues":[
+          {"dialogue_id":"erin_shop_open","protagonist_id":"erin","lines":[{"speaker_id":"erin","portrait_id":"elina_tired","text":"炉火正好。先把这把剑打好。"}]}
+        ]},
+        {"loop_index":2,"dialogues":[
+          {"dialogue_id":"erin_shop_open","protagonist_id":"erin","lines":[{"speaker_id":"erin","portrait_id":"elina_tired","text":"炉火正好。先把这把剑打好。"}]},
+          {"dialogue_id":"erin_first_meeting","protagonist_id":"noah","lines":[{"speaker_id":"erin","portrait_id":"elina_warm","text":"先坐，靴子放近一点，烤得干。"}]}
+        ]}
+      ]
+    }
+  ]
+}

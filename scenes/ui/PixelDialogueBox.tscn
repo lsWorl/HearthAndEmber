@@ -1,0 +1,79 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/pixel_dialogue_box.gd" id="1_dlg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dlg_panel"]
+bg_color = Color(0.09, 0.07, 0.07, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.76, 0.54, 0.3, 1)
+anti_aliasing = false
+
+[node name="PixelDialogueBox" type="CanvasLayer"]
+process_mode = 1
+layer = 18
+visible = false
+script = ExtResource("1_dlg")
+
+[node name="DialoguePanel" type="PanelContainer" parent="."]
+texture_filter = 1
+offset_left = 100.0
+offset_top = 492.0
+offset_right = 1180.0
+offset_bottom = 696.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dlg_panel")
+
+[node name="Margin" type="MarginContainer" parent="DialoguePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="HBox" type="HBoxContainer" parent="DialoguePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="PortraitFrame" type="ColorRect" parent="DialoguePanel/Margin/HBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.18, 0.14, 0.12, 1)
+
+[node name="PortraitTexture" type="TextureRect" parent="DialoguePanel/Margin/HBox/PortraitFrame"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextCol" type="VBoxContainer" parent="DialoguePanel/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel/Margin/HBox/TextCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.54, 1)
+theme_override_font_sizes/font_size = 21
+text = "老佣兵巴顿"
+
+[node name="BodyLabel" type="Label" parent="DialoguePanel/Margin/HBox/TextCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+text = "老样子，剑柄留你的印。"
+autowrap_mode = 3
+
+[node name="HintLabel" type="Label" parent="DialoguePanel/Margin/HBox/TextCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.72, 0.62, 1)
+theme_override_font_sizes/font_size = 15
+text = "按 Space / E 继续"
+horizontal_alignment = 2

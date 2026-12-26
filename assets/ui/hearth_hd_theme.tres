@@ -1,0 +1,68 @@
+[gd_resource type="Theme" load_steps=6 format=3]
+
+[sub_resource type="SystemFont" id="SystemFont_ui"]
+font_names = PackedStringArray("Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", "WenQuanYi Zen Hei", "SimHei")
+multichannel_signed_distance_field = true
+msdf_pixel_range = 14
+msdf_size = 64
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_surface"]
+bg_color = Color(0.069, 0.054, 0.065, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.59, 0.42, 0.28, 0.90)
+shadow_color = Color(0.01, 0.008, 0.02, 0.55)
+shadow_size = 10
+shadow_offset = Vector2(0, 6)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button"]
+content_margin_left = 20.0
+content_margin_top = 9.0
+content_margin_right = 20.0
+content_margin_bottom = 9.0
+bg_color = Color(0.16, 0.112, 0.107, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.52, 0.355, 0.235, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hover"]
+content_margin_left = 20.0
+content_margin_top = 9.0
+content_margin_right = 20.0
+content_margin_bottom = 9.0
+bg_color = Color(0.27, 0.176, 0.142, 0.99)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.645, 0.365, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.74, 0.48, 1)
+anti_aliasing = false
+
+[resource]
+default_font = SubResource("SystemFont_ui")
+default_font_size = 28
+Button/colors/font_color = Color(0.94, 0.88, 0.79, 1)
+Button/colors/font_hover_color = Color(1, 0.91, 0.72, 1)
+Button/styles/focus = SubResource("StyleBox_focus")
+Button/styles/hover = SubResource("StyleBox_hover")
+Button/styles/normal = SubResource("StyleBox_button")
+Button/styles/pressed = SubResource("StyleBox_hover")
+Label/colors/font_color = Color(0.94, 0.88, 0.80, 1)
+Panel/styles/panel = SubResource("StyleBox_surface")
+PanelContainer/styles/panel = SubResource("StyleBox_surface")
+RichTextLabel/colors/default_color = Color(0.97, 0.91, 0.84, 1)

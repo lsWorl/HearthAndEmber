@@ -1,0 +1,187 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/scenery_layers.gd" id="FX_scenery"]
+[ext_resource type="Texture2D" path="res://assets/scenery/forest_foreground.png" id="FX_foreground"]
+[ext_resource type="Script" path="res://scripts/misty_forest.gd" id="1_forest"]
+[ext_resource type="Script" path="res://scripts/interactable_zone.gd" id="2_interact"]
+[ext_resource type="PackedScene" path="res://scenes/actors/basic_enemy.tscn" id="3_enemy"]
+[ext_resource type="Texture2D" path="res://assets/props/pixel_mist.png" id="4_mist"]
+[ext_resource type="Texture2D" path="res://assets/icons/iron_ore.png" id="5_ore"]
+[ext_resource type="Texture2D" path="res://assets/icons/mist_herb.png" id="6_herb"]
+
+[sub_resource type="Gradient" id="Gradient_mist"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(0.62, 0.88, 0.96, 0, 0.65, 0.9, 0.96, 0.34, 0.52, 0.8, 0.9, 0.26, 0.45, 0.72, 0.85, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mist"]
+gradient = SubResource("Gradient_mist")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mist"]
+emission_shape = 3
+emission_box_extents = Vector3(220, 95, 1)
+direction = Vector3(-1, -0.15, 0)
+spread = 14.0
+initial_velocity_min = 6.0
+initial_velocity_max = 14.0
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 4.0
+color_ramp = SubResource("GradientTexture1D_mist")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gw_h"]
+size = Vector2(448, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gw_v"]
+size = Vector2(16, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(30, 14)
+
+[node name="MistyForest" type="Node2D"]
+y_sort_enabled = true
+texture_filter = 1
+script = ExtResource("1_forest")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+offset_top = -16.0
+offset_left = -16.0
+z_index = -14
+offset_right = 496.0
+offset_bottom = 286.0
+color = Color(0.05, 0.09, 0.11, 1)
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+z_index = -9
+texture_filter = 1
+
+[node name="ForestLayer" type="TileMapLayer" parent="."]
+z_index = -9
+texture_filter = 1
+
+[node name="ColdMistModulate" type="CanvasModulate" parent="."]
+color = Color(0.80, 0.90, 0.95, 1)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(240, 56)
+shape = SubResource("RectangleShape2D_gw_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(240, 232)
+shape = SubResource("RectangleShape2D_gw_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(24, 148)
+shape = SubResource("RectangleShape2D_gw_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(456, 148)
+shape = SubResource("RectangleShape2D_gw_v")
+
+[node name="CenterRock" type="CollisionShape2D" parent="Walls"]
+position = Vector2(224, 136)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="noah_at_forest_gate" type="Marker2D" parent="Spawns"]
+position = Vector2(64, 152)
+
+[node name="noah_at_boss_trail" type="Marker2D" parent="Spawns"]
+position = Vector2(249, 184)
+
+[node name="BasicEnemy" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(276, 152)
+
+[node name="Interactables" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="graywood_to_street" type="Node2D" parent="Interactables"]
+position = Vector2(38, 152)
+script = ExtResource("2_interact")
+draw_placeholder_box = false
+interact_id = "graywood_to_street"
+display_label = "返回镇上街道"
+placeholder_color = Color(0.58, 0.56, 0.44, 0.8)
+placeholder_size = Vector2(14, 34)
+
+[node name="forest_ore" type="Node2D" parent="Interactables"]
+position = Vector2(174, 102)
+script = ExtResource("2_interact")
+interact_id = "forest_ore"
+display_label = "采集：铁矿脉"
+placeholder_size = Vector2(18, 16)
+draw_placeholder_box = false
+
+[node name="OreSprite" type="Sprite2D" parent="Interactables/forest_ore"]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_ore")
+
+[node name="forest_herb" type="Node2D" parent="Interactables"]
+position = Vector2(296, 198)
+script = ExtResource("2_interact")
+interact_id = "forest_herb"
+display_label = "采集：雾叶草丛"
+placeholder_size = Vector2(18, 16)
+draw_placeholder_box = false
+
+[node name="HerbSprite" type="Sprite2D" parent="Interactables/forest_herb"]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_herb")
+
+[node name="elite_gate" type="Node2D" parent="Interactables"]
+position = Vector2(436, 152)
+script = ExtResource("2_interact")
+draw_placeholder_box = false
+interact_id = "elite_gate"
+display_label = "森林深处"
+placeholder_color = Color(0.28, 0.45, 0.56, 0.72)
+placeholder_size = Vector2(18, 40)
+
+[node name="act1_old_furnace" type="Node2D" parent="Interactables"]
+position = Vector2(373, 101)
+script = ExtResource("2_interact")
+interact_id = "act1_old_furnace"
+display_label = "古炉风口"
+interaction_enabled = false
+draw_placeholder_box = false
+
+[node name="act1_shelter_passage" type="Node2D" parent="Interactables"]
+position = Vector2(349, 199)
+script = ExtResource("2_interact")
+interact_id = "act1_shelter_passage"
+display_label = "石室窄门"
+interaction_enabled = false
+draw_placeholder_box = false
+
+[node name="MistParticles" type="GPUParticles2D" parent="."]
+modulate = Color(0.82, 0.91, 0.95, 0.32)
+texture_filter = 1
+z_index = 25
+position = Vector2(240, 144)
+amount = 36
+process_material = SubResource("ParticleProcessMaterial_mist")
+texture = ExtResource("4_mist")
+lifetime = 4.5
+preprocess = 2.0
+
+[node name="ColdCyanVeil" type="ColorRect" parent="."]
+z_index = 24
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.22, 0.58, 0.68, 0.045)
+
+[node name="SceneryAtmosphere" type="Node2D" parent="."]
+z_index = 3
+script = ExtResource("FX_scenery")
+map_style = "forest"
+
+[node name="ForegroundSilhouette" type="Sprite2D" parent="."]
+z_index = 14
+texture_filter = 1
+centered = false
+texture = ExtResource("FX_foreground")

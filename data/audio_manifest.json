@@ -1,0 +1,773 @@
+{
+  "schema_version": 1,
+  "bgm_defaults": {
+    "crossfade_ms": 700
+  },
+  "sfx_synth_defaults": {
+    "sample_rate_hz": 22050,
+    "channels": 1,
+    "bits_per_sample": 16,
+    "control_rate_hz": 11025,
+    "phase_seed": 27137
+  },
+  "bgm": [
+    {
+      "audio_id": "bgm_title",
+      "asset_path": "assets/audio/bgm/bgm_title.ogg",
+      "bus_id": "music",
+      "loop": true,
+      "loop_start_sec": 0,
+      "bpm": 72,
+      "key": "d_dorian",
+      "loop_bars": 16,
+      "loudness_lufs": -19,
+      "mood": "稀疏木音与柔和低音，为开场留白"
+    },
+    {
+      "audio_id": "bgm_shop_warm",
+      "asset_path": "assets/audio/bgm/bgm_shop_warm.ogg",
+      "bus_id": "music",
+      "loop": true,
+      "loop_start_sec": 0,
+      "bpm": 88,
+      "key": "g_major",
+      "loop_bars": 16,
+      "loudness_lufs": -18,
+      "mood": "轻木琴与柔和簧片音色，给打铁声留出频段"
+    },
+    {
+      "audio_id": "bgm_forest_mist",
+      "asset_path": "assets/audio/bgm/bgm_forest_mist.ogg",
+      "bus_id": "music",
+      "loop": true,
+      "loop_start_sec": 0,
+      "bpm": 64,
+      "key": "a_minor",
+      "loop_bars": 16,
+      "loudness_lufs": -21,
+      "mood": "低频脉冲与稀疏泛音，留出脚步和风声"
+    },
+    {
+      "audio_id": "bgm_rainy_reunion",
+      "asset_path": "assets/audio/bgm/bgm_rainy_reunion.ogg",
+      "bus_id": "music",
+      "loop": true,
+      "loop_start_sec": 0,
+      "bpm": 76,
+      "key": "e_minor",
+      "loop_bars": 16,
+      "loudness_lufs": -20,
+      "mood": "短音间隔拉长，结尾保留炉边环境声"
+    }
+  ],
+  "sfx": [
+    {
+      "audio_id": "sfx_forge_perfect",
+      "asset_path": "assets/audio/sfx/sfx_forge_perfect.wav",
+      "bus_id": "sfx",
+      "volume_db": -6,
+      "pitch_min": 0.97,
+      "pitch_max": 1.04,
+      "priority": 75,
+      "max_instances": 3,
+      "repeat_guard_ms": 45,
+      "loop": false,
+      "synth": {
+        "duration_ms": 260,
+        "peak_dbfs": -3,
+        "loop_crossfade_ms": 0,
+        "layers": [
+          {
+            "waveform": "triangle",
+            "start_ms": 0,
+            "start_hz": 1480,
+            "end_hz": 780,
+            "gain": 0.69,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 32,
+              "sustain_ms": 0,
+              "sustain_level": 0.35,
+              "release_ms": 130
+            }
+          },
+          {
+            "waveform": "sine",
+            "start_ms": 0,
+            "start_hz": 2460,
+            "end_hz": 1190,
+            "gain": 0.47,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 1,
+              "decay_ms": 30,
+              "sustain_ms": 4,
+              "sustain_level": 0.27,
+              "release_ms": 195
+            }
+          },
+          {
+            "waveform": "noise_white",
+            "start_ms": 0,
+            "start_hz": 3700,
+            "end_hz": 1500,
+            "gain": 0.24,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 1,
+              "decay_ms": 9,
+              "sustain_ms": 0,
+              "sustain_level": 0.12,
+              "release_ms": 24
+            }
+          }
+        ]
+      }
+    },
+    {
+      "audio_id": "sfx_forge_miss",
+      "asset_path": "assets/audio/sfx/sfx_forge_miss.wav",
+      "bus_id": "sfx",
+      "volume_db": -10,
+      "pitch_min": 0.91,
+      "pitch_max": 1.01,
+      "priority": 55,
+      "max_instances": 2,
+      "repeat_guard_ms": 75,
+      "loop": false,
+      "synth": {
+        "duration_ms": 145,
+        "peak_dbfs": -4,
+        "loop_crossfade_ms": 0,
+        "layers": [
+          {
+            "waveform": "triangle",
+            "start_ms": 0,
+            "start_hz": 460,
+            "end_hz": 174,
+            "gain": 0.7,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 25,
+              "sustain_ms": 0,
+              "sustain_level": 0.22,
+              "release_ms": 77
+            }
+          },
+          {
+            "waveform": "noise_white",
+            "start_ms": 0,
+            "start_hz": 1550,
+            "end_hz": 480,
+            "gain": 0.32,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 1,
+              "decay_ms": 13,
+              "sustain_ms": 0,
+              "sustain_level": 0.16,
+              "release_ms": 34
+            }
+          }
+        ]
+      }
+    },
+    {
+      "audio_id": "sfx_type_female",
+      "asset_path": "assets/audio/sfx/sfx_type_female.wav",
+      "bus_id": "ui",
+      "volume_db": -20,
+      "pitch_min": 0.97,
+      "pitch_max": 1.06,
+      "priority": 20,
+      "max_instances": 2,
+      "repeat_guard_ms": 62,
+      "loop": false,
+      "synth": {
+        "duration_ms": 55,
+        "peak_dbfs": -6,
+        "loop_crossfade_ms": 0,
+        "layers": [
+          {
+            "waveform": "pulse",
+            "start_ms": 0,
+            "start_hz": 680,
+            "end_hz": 505,
+            "gain": 0.76,
+            "pulse_width": 0.25,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 12,
+              "sustain_ms": 5,
+              "sustain_level": 0.24,
+              "release_ms": 25
+            }
+          },
+          {
+            "waveform": "triangle",
+            "start_ms": 0,
+            "start_hz": 1010,
+            "end_hz": 715,
+            "gain": 0.22,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 8,
+              "sustain_ms": 0,
+              "sustain_level": 0.2,
+              "release_ms": 16
+            }
+          }
+        ]
+      }
+    },
+    {
+      "audio_id": "sfx_type_male",
+      "asset_path": "assets/audio/sfx/sfx_type_male.wav",
+      "bus_id": "ui",
+      "volume_db": -20,
+      "pitch_min": 0.94,
+      "pitch_max": 1.04,
+      "priority": 20,
+      "max_instances": 2,
+      "repeat_guard_ms": 62,
+      "loop": false,
+      "synth": {
+        "duration_ms": 57,
+        "peak_dbfs": -6,
+        "loop_crossfade_ms": 0,
+        "layers": [
+          {
+            "waveform": "pulse",
+            "start_ms": 0,
+            "start_hz": 410,
+            "end_hz": 296,
+            "gain": 0.77,
+            "pulse_width": 0.375,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 13,
+              "sustain_ms": 6,
+              "sustain_level": 0.24,
+              "release_ms": 27
+            }
+          },
+          {
+            "waveform": "triangle",
+            "start_ms": 0,
+            "start_hz": 615,
+            "end_hz": 460,
+            "gain": 0.2,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 10,
+              "sustain_ms": 0,
+              "sustain_level": 0.2,
+              "release_ms": 18
+            }
+          }
+        ]
+      }
+    },
+    {
+      "audio_id": "sfx_sword_swing",
+      "asset_path": "assets/audio/sfx/sfx_sword_swing.wav",
+      "bus_id": "sfx",
+      "volume_db": -10,
+      "pitch_min": 0.92,
+      "pitch_max": 1.1,
+      "priority": 50,
+      "max_instances": 2,
+      "repeat_guard_ms": 65,
+      "loop": false,
+      "synth": {
+        "duration_ms": 160,
+        "peak_dbfs": -4,
+        "loop_crossfade_ms": 0,
+        "layers": [
+          {
+            "waveform": "noise_white",
+            "start_ms": 0,
+            "start_hz": 3300,
+            "end_hz": 620,
+            "gain": 0.8,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 12,
+              "decay_ms": 22,
+              "sustain_ms": 18,
+              "sustain_level": 0.44,
+              "release_ms": 90
+            }
+          },
+          {
+            "waveform": "triangle",
+            "start_ms": 10,
+            "start_hz": 425,
+            "end_hz": 115,
+            "gain": 0.25,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 5,
+              "decay_ms": 22,
+              "sustain_ms": 0,
+              "sustain_level": 0.14,
+              "release_ms": 66
+            }
+          }
+        ]
+      }
+    },
+    {
+      "audio_id": "sfx_sword_hit",
+      "asset_path": "assets/audio/sfx/sfx_sword_hit.wav",
+      "bus_id": "sfx",
+      "volume_db": -7,
+      "pitch_min": 0.93,
+      "pitch_max": 1.06,
+      "priority": 80,
+      "max_instances": 3,
+      "repeat_guard_ms": 55,
+      "loop": false,
+      "synth": {
+        "duration_ms": 184,
+        "peak_dbfs": -3,
+        "loop_crossfade_ms": 0,
+        "layers": [
+          {
+            "waveform": "triangle",
+            "start_ms": 0,
+            "start_hz": 192,
+            "end_hz": 57,
+            "gain": 0.73,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 38,
+              "sustain_ms": 9,
+              "sustain_level": 0.26,
+              "release_ms": 105
+            }
+          },
+          {
+            "waveform": "noise_white",
+            "start_ms": 0,
+            "start_hz": 2850,
+            "end_hz": 650,
+            "gain": 0.56,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 1,
+              "decay_ms": 21,
+              "sustain_ms": 0,
+              "sustain_level": 0.19,
+              "release_ms": 59
+            }
+          },
+          {
+            "waveform": "sine",
+            "start_ms": 4,
+            "start_hz": 730,
+            "end_hz": 254,
+            "gain": 0.21,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 21,
+              "sustain_ms": 0,
+              "sustain_level": 0.28,
+              "release_ms": 68
+            }
+          }
+        ]
+      }
+    },
+    {
+      "audio_id": "sfx_noah_dodge",
+      "asset_path": "assets/audio/sfx/sfx_noah_dodge.wav",
+      "bus_id": "sfx",
+      "volume_db": -13,
+      "pitch_min": 0.95,
+      "pitch_max": 1.08,
+      "priority": 45,
+      "max_instances": 2,
+      "repeat_guard_ms": 75,
+      "loop": false,
+      "synth": {
+        "duration_ms": 175,
+        "peak_dbfs": -5,
+        "loop_crossfade_ms": 0,
+        "layers": [
+          {
+            "waveform": "noise_white",
+            "start_ms": 0,
+            "start_hz": 2000,
+            "end_hz": 420,
+            "gain": 0.67,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 17,
+              "decay_ms": 37,
+              "sustain_ms": 15,
+              "sustain_level": 0.36,
+              "release_ms": 88
+            }
+          },
+          {
+            "waveform": "triangle",
+            "start_ms": 18,
+            "start_hz": 185,
+            "end_hz": 79,
+            "gain": 0.19,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 5,
+              "decay_ms": 21,
+              "sustain_ms": 0,
+              "sustain_level": 0.17,
+              "release_ms": 57
+            }
+          }
+        ]
+      }
+    },
+    {
+      "audio_id": "sfx_rewind_heartbeat",
+      "asset_path": "assets/audio/sfx/sfx_rewind_heartbeat.wav",
+      "bus_id": "cinematic",
+      "volume_db": -7,
+      "pitch_min": 1,
+      "pitch_max": 1,
+      "priority": 100,
+      "max_instances": 1,
+      "repeat_guard_ms": 1000,
+      "loop": false,
+      "synth": {
+        "duration_ms": 555,
+        "peak_dbfs": -4,
+        "loop_crossfade_ms": 0,
+        "layers": [
+          {
+            "waveform": "sine",
+            "start_ms": 0,
+            "start_hz": 72,
+            "end_hz": 44,
+            "gain": 0.87,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 10,
+              "decay_ms": 52,
+              "sustain_ms": 21,
+              "sustain_level": 0.43,
+              "release_ms": 95
+            }
+          },
+          {
+            "waveform": "sine",
+            "start_ms": 217,
+            "start_hz": 63,
+            "end_hz": 39,
+            "gain": 0.65,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 7,
+              "decay_ms": 39,
+              "sustain_ms": 10,
+              "sustain_level": 0.36,
+              "release_ms": 112
+            }
+          },
+          {
+            "waveform": "sine",
+            "start_ms": 378,
+            "start_hz": 55,
+            "end_hz": 37,
+            "gain": 0.38,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 9,
+              "decay_ms": 36,
+              "sustain_ms": 9,
+              "sustain_level": 0.3,
+              "release_ms": 114
+            }
+          }
+        ]
+      }
+    },
+    {
+      "audio_id": "sfx_rewind_hammer_echo",
+      "asset_path": "assets/audio/sfx/sfx_rewind_hammer_echo.wav",
+      "bus_id": "cinematic",
+      "volume_db": -8,
+      "pitch_min": 1,
+      "pitch_max": 1,
+      "priority": 100,
+      "max_instances": 1,
+      "repeat_guard_ms": 1000,
+      "loop": false,
+      "synth": {
+        "duration_ms": 960,
+        "peak_dbfs": -4,
+        "loop_crossfade_ms": 0,
+        "layers": [
+          {
+            "waveform": "triangle",
+            "start_ms": 0,
+            "start_hz": 1490,
+            "end_hz": 1190,
+            "gain": 0.72,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 45,
+              "sustain_ms": 11,
+              "sustain_level": 0.32,
+              "release_ms": 200
+            }
+          },
+          {
+            "waveform": "sine",
+            "start_ms": 0,
+            "start_hz": 2490,
+            "end_hz": 1790,
+            "gain": 0.34,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 1,
+              "decay_ms": 48,
+              "sustain_ms": 0,
+              "sustain_level": 0.26,
+              "release_ms": 229
+            }
+          },
+          {
+            "waveform": "triangle",
+            "start_ms": 200,
+            "start_hz": 1478,
+            "end_hz": 1168,
+            "gain": 0.62,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 36,
+              "sustain_ms": 15,
+              "sustain_level": 0.3,
+              "release_ms": 205
+            }
+          },
+          {
+            "waveform": "sine",
+            "start_ms": 200,
+            "start_hz": 2435,
+            "end_hz": 1780,
+            "gain": 0.27,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 1,
+              "decay_ms": 44,
+              "sustain_ms": 0,
+              "sustain_level": 0.24,
+              "release_ms": 219
+            }
+          },
+          {
+            "waveform": "sine",
+            "start_ms": 382,
+            "start_hz": 1200,
+            "end_hz": 910,
+            "gain": 0.26,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 4,
+              "decay_ms": 62,
+              "sustain_ms": 12,
+              "sustain_level": 0.29,
+              "release_ms": 435
+            }
+          }
+        ]
+      }
+    },
+    {
+      "audio_id": "sfx_door_chime",
+      "asset_path": "assets/audio/sfx/sfx_door_chime.wav",
+      "bus_id": "sfx",
+      "volume_db": -13,
+      "pitch_min": 0.96,
+      "pitch_max": 1.03,
+      "priority": 50,
+      "max_instances": 2,
+      "repeat_guard_ms": 100,
+      "loop": false,
+      "synth": {
+        "duration_ms": 325,
+        "peak_dbfs": -5,
+        "loop_crossfade_ms": 0,
+        "layers": [
+          {
+            "waveform": "sine",
+            "start_ms": 0,
+            "start_hz": 1320,
+            "end_hz": 1210,
+            "gain": 0.74,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 37,
+              "sustain_ms": 9,
+              "sustain_level": 0.35,
+              "release_ms": 262
+            }
+          },
+          {
+            "waveform": "triangle",
+            "start_ms": 35,
+            "start_hz": 1960,
+            "end_hz": 1580,
+            "gain": 0.33,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 25,
+              "sustain_ms": 0,
+              "sustain_level": 0.2,
+              "release_ms": 211
+            }
+          }
+        ]
+      }
+    },
+    {
+      "audio_id": "sfx_rain_loop",
+      "asset_path": "assets/audio/sfx/sfx_rain_loop.wav",
+      "bus_id": "ambience",
+      "volume_db": -19,
+      "pitch_min": 1,
+      "pitch_max": 1,
+      "priority": 40,
+      "max_instances": 1,
+      "repeat_guard_ms": 0,
+      "loop": true,
+      "synth": {
+        "duration_ms": 1600,
+        "peak_dbfs": -7,
+        "loop_crossfade_ms": 90,
+        "layers": [
+          {
+            "waveform": "noise_white",
+            "start_ms": 0,
+            "start_hz": 1770,
+            "end_hz": 1430,
+            "gain": 0.65,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 22,
+              "decay_ms": 120,
+              "sustain_ms": 1280,
+              "sustain_level": 0.7,
+              "release_ms": 178
+            }
+          },
+          {
+            "waveform": "noise_white",
+            "start_ms": 0,
+            "start_hz": 630,
+            "end_hz": 550,
+            "gain": 0.39,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 38,
+              "decay_ms": 140,
+              "sustain_ms": 1250,
+              "sustain_level": 0.5,
+              "release_ms": 172
+            }
+          }
+        ]
+      }
+    },
+    {
+      "audio_id": "sfx_hearth_loop",
+      "asset_path": "assets/audio/sfx/sfx_hearth_loop.wav",
+      "bus_id": "ambience",
+      "volume_db": -20,
+      "pitch_min": 1,
+      "pitch_max": 1,
+      "priority": 40,
+      "max_instances": 1,
+      "repeat_guard_ms": 0,
+      "loop": true,
+      "synth": {
+        "duration_ms": 1800,
+        "peak_dbfs": -7,
+        "loop_crossfade_ms": 100,
+        "layers": [
+          {
+            "waveform": "noise_white",
+            "start_ms": 0,
+            "start_hz": 370,
+            "end_hz": 260,
+            "gain": 0.65,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 30,
+              "decay_ms": 180,
+              "sustain_ms": 1380,
+              "sustain_level": 0.64,
+              "release_ms": 210
+            }
+          },
+          {
+            "waveform": "noise_white",
+            "start_ms": 207,
+            "start_hz": 2900,
+            "end_hz": 920,
+            "gain": 0.23,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 22,
+              "sustain_ms": 14,
+              "sustain_level": 0.34,
+              "release_ms": 103
+            }
+          },
+          {
+            "waveform": "noise_white",
+            "start_ms": 759,
+            "start_hz": 2300,
+            "end_hz": 680,
+            "gain": 0.2,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 1,
+              "decay_ms": 16,
+              "sustain_ms": 0,
+              "sustain_level": 0.28,
+              "release_ms": 82
+            }
+          },
+          {
+            "waveform": "noise_white",
+            "start_ms": 1263,
+            "start_hz": 2250,
+            "end_hz": 515,
+            "gain": 0.18,
+            "pulse_width": null,
+            "adsr": {
+              "attack_ms": 2,
+              "decay_ms": 23,
+              "sustain_ms": 0,
+              "sustain_level": 0.25,
+              "release_ms": 100
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

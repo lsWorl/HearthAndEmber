@@ -1,0 +1,198 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_overlay.gd" id="1_pause"]
+[ext_resource type="Shader" path="res://assets/ui/frosted_modal.gdshader" id="2_frost"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pause"]
+shader = ExtResource("2_frost")
+shader_parameter/tint = Color(0.063, 0.045, 0.06, 0.70)
+shader_parameter/blur_level = 2.65
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.069, 0.054, 0.065, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.64, 0.36, 0.96)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.18, 0.13, 0.1, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62, 0.46, 0.28, 0.92)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.29, 0.2, 0.12, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.74, 0.4, 1)
+
+[node name="PauseOverlay" type="CanvasLayer"]
+layer = 60
+visible = false
+process_mode = 3
+script = ExtResource("1_pause")
+
+[node name="PauseRoot" type="Control" parent="."]
+offset_top = 0.0
+offset_left = 0.0
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="Dimmer" type="ColorRect" parent="PauseRoot"]
+material = SubResource("ShaderMaterial_pause")
+offset_top = 0.0
+offset_left = 0.0
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.03, 0.03, 0.05, 0.72)
+
+[node name="Panel" type="PanelContainer" parent="PauseRoot"]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 240.0
+offset_right = 1300.0
+offset_bottom = 840.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="PauseRoot/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 33
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 33
+
+[node name="VBox" type="VBoxContainer" parent="PauseRoot/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="TitleLabel" type="Label" parent="PauseRoot/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.87, 0.64, 1)
+theme_override_font_sizes/font_size = 58
+text = "暂停菜单"
+horizontal_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="PauseRoot/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+color = Color(0.55, 0.39, 0.24, 0.75)
+
+[node name="MasterRow" type="HBoxContainer" parent="PauseRoot/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MasterLabel" type="Label" parent="PauseRoot/Panel/Margin/VBox/MasterRow"]
+custom_minimum_size = Vector2(152, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.85, 0.75, 1)
+theme_override_font_sizes/font_size = 28
+text = "主音量"
+
+[node name="MasterSlider" type="HSlider" parent="PauseRoot/Panel/Margin/VBox/MasterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+min_value = 0.0
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="MasterValue" type="Label" parent="PauseRoot/Panel/Margin/VBox/MasterRow"]
+custom_minimum_size = Vector2(99, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.75, 0.62, 1)
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 2
+
+[node name="BgmRow" type="HBoxContainer" parent="PauseRoot/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="BgmLabel" type="Label" parent="PauseRoot/Panel/Margin/VBox/BgmRow"]
+custom_minimum_size = Vector2(152, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.85, 0.75, 1)
+theme_override_font_sizes/font_size = 28
+text = "BGM"
+
+[node name="BgmSlider" type="HSlider" parent="PauseRoot/Panel/Margin/VBox/BgmRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+min_value = 0.0
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="BgmValue" type="Label" parent="PauseRoot/Panel/Margin/VBox/BgmRow"]
+custom_minimum_size = Vector2(99, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.75, 0.62, 1)
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="PauseRoot/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="SfxLabel" type="Label" parent="PauseRoot/Panel/Margin/VBox/SfxRow"]
+custom_minimum_size = Vector2(152, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.85, 0.75, 1)
+theme_override_font_sizes/font_size = 28
+text = "SFX"
+
+[node name="SfxSlider" type="HSlider" parent="PauseRoot/Panel/Margin/VBox/SfxRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+min_value = 0.0
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="SfxValue" type="Label" parent="PauseRoot/Panel/Margin/VBox/SfxRow"]
+custom_minimum_size = Vector2(99, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.75, 0.62, 1)
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 2
+
+[node name="ButtonRow" type="VBoxContainer" parent="PauseRoot/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 17
+
+[node name="ResumeButton" type="Button" parent="PauseRoot/Panel/Margin/VBox/ButtonRow"]
+custom_minimum_size = Vector2(0, 73)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.98, 0.92, 0.8, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "继续游戏 (Esc)"
+
+[node name="ReturnTitleButton" type="Button" parent="PauseRoot/Panel/Margin/VBox/ButtonRow"]
+custom_minimum_size = Vector2(0, 73)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.9, 0.78, 0.68, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "返回标题"

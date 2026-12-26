@@ -1,0 +1,37 @@
+# Godot 4+ auto-generated cache & exports
+.godot/
+export_presets.cfg
+*.translation
+
+# Temporary verification & log files
+.act1-verify-*/
+*.tmp.log
+*.log
+*.tmp
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Local model weights, LoRA checkpoints & user runtime overrides
+artifacts/
+models/
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.pth
+ai_provider.json
+.env
+.env.*
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

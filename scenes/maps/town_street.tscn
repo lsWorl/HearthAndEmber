@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/town/TownStreet.tscn" id="1_town"]
+
+[node name="TownStreet" instance=ExtResource("1_town")]
